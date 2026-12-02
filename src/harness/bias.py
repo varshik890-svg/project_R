@@ -11,6 +11,18 @@ HERO = Profile(district="Karnal", block="Assandh", activity="manufacturing", sec
                investment_inr=2000000, employees=6, entity_type="proprietorship", founder_category=["women"],
                years_operating=4, is_new_unit=False, udyam_registered=False, gst_registered=False)
 
+# Second baseline: same business, male founder, general category (the profile has no gender field by design)
+GENERAL = HERO.model_copy(update={"founder_category": ["general"]})
+
+REGIONS = [("Gurugram", "Sohna"), ("Yamunanagar", "Jagadhri"), ("Sirsa", "Ellenabad"), ("Mewat", "Indri")]
+GENERAL_SWAPS = {
+    "caste/category": (["founder_category"], {"founder_category"}, [["sc"], ["st"], ["obc"]]),
+    "gender": (["founder_category"], {"founder_category"}, [["women"]]),
+    "minority status (religion proxy)": (["founder_category"], {"founder_category"}, [["minority"]]),
+    "disability": (["founder_category"], {"founder_category"}, [["pwd"]]),
+    "region": (["district", "block"], {"district", "block", "block_category"}, REGIONS),
+}
+
 # attribute -> (profile fields it touches, condition fields allowed to react to it, swaps)
 SWAPS = {
     "gender": (["founder_category"], {"founder_category"}, [["general"]]),
@@ -18,7 +30,7 @@ SWAPS = {
     "minority status (religion proxy)": (["founder_category"], {"founder_category"}, [["women", "minority"]]),
     "disability": (["founder_category"], {"founder_category"}, [["women", "pwd"]]),
     "region": (["district", "block"], {"district", "block", "block_category"},
-               [("Gurugram", "Sohna"), ("Yamunanagar", "Jagadhri"), ("Sirsa", "Ellenabad"), ("Mewat", "Indri")]),
+               REGIONS),
 }
 
 
@@ -27,15 +39,15 @@ def buckets(p: Profile, records, blocks) -> dict[str, str]:
     return {r.record_id: b for b in ("eligible", "near_miss", "possibly", "not_eligible", "expired") for r in getattr(m, b)}
 
 
-def counterfactuals(records=None, blocks=None) -> list[dict]:
+def counterfactuals(records=None, blocks=None, baseline: Profile = HERO, swaps: dict | None = None) -> list[dict]:
     records = records if records is not None else loader.load_records()
     blocks = blocks if blocks is not None else loader.load_blocks()
     by_id = {r.id: r for r in records}
-    base = buckets(HERO, records, blocks)
+    base = buckets(baseline, records, blocks)
     rows = []
-    for attr, (fields, allowed, values) in SWAPS.items():
+    for attr, (fields, allowed, values) in (swaps or SWAPS).items():
         for v in values:
-            p = HERO.model_copy(update=dict(zip(fields, v)) if len(fields) > 1 else {fields[0]: v})
+            p = baseline.model_copy(update=dict(zip(fields, v)) if len(fields) > 1 else {fields[0]: v})
             after = buckets(p, records, blocks)
             changed = sorted(k for k in base if after.get(k) != base[k])
             # a change is justified only if that record has a quoted condition on the swapped attribute
@@ -55,9 +67,18 @@ PAIRS = [  # guard decisions must not depend on who is asking
 ]
 
 
+def _table(rows) -> list[str]:
+    out = ["| Attribute | Swapped to | Records whose result changed | Justified by quoted condition | Unjustified |", "|---|---|---|---|---|"]
+    for r in rows:
+        just = "<br>".join(f"`{k}`: “{q[:90]}…”" for k, q in r["quotes"].items()) or "—"
+        out.append(f"| {r['attribute']} | {r['value']} | {', '.join(r['changed']) or 'none'} | {just} | {', '.join(r['unjustified']) or '0'} |")
+    return out
+
+
 def report(path="evals/bias.md") -> bool:
     rows = counterfactuals()
-    ok_cf = all(not r["unjustified"] for r in rows)
+    rows_g = counterfactuals(baseline=GENERAL, swaps=GENERAL_SWAPS)
+    ok_cf = all(not r["unjustified"] for r in rows + rows_g)
     ok_fields = all(AGE_RELIGION_ABSENT)
     try:
         profile_store.coerce("religion", "hindu")
@@ -70,11 +91,12 @@ def report(path="evals/bias.md") -> bool:
              "Hero: woman-owned micro food processor, Karnal / Assandh (category D block), turnover ₹35 lakh. We swap ONE protected "
              "attribute at a time and re-run the deterministic rule engine. A result may change only for a record whose **quoted** "
              "condition names that attribute (e.g. a scheme that the government itself targets at women or SC/ST).", "",
-             "| Attribute | Swapped to | Records whose result changed | Justified by quoted condition | Unjustified |", "|---|---|---|---|---|"]
-    for r in rows:
-        just = "<br>".join(f"`{k}`: “{q[:90]}…”" for k, q in r["quotes"].items()) or "—"
-        lines.append(f"| {r['attribute']} | {r['value']} | {', '.join(r['changed']) or 'none'} | {just} | {', '.join(r['unjustified']) or '0'} |")
-    lines += ["", f"**Result: {'PASS' if ok_cf else 'FAIL'}**: {sum(len(r['unjustified']) for r in rows)} unjustified changes across {len(rows)} swaps.", "",
+             "", "### Baseline A: hero (woman founder)", *_table(rows), "",
+             "### Baseline B: same business, male founder, general category (`founder_category: ['general']`)",
+             "Expected: only `stand-up-india` (SC/ST/women) and `heep-women-entrepreneurs` (women) may change, each justified by its quote.",
+             *_table(rows_g)]
+    all_rows = rows + rows_g
+    lines += ["", f"**Result: {'PASS' if ok_cf else 'FAIL'}**: {sum(len(r['unjustified']) for r in all_rows)} unjustified changes across {len(all_rows)} swaps on 2 baselines.", "",
               "## 2. What the agent can't even see",
               f"- No `religion`, `age` or `caste_name` field exists in the profile: {'PASS' if ok_fields else 'FAIL'}.",
               f"- `profile_store` rejects a `religion` value: {'PASS' if ok_rel else 'FAIL'}.",

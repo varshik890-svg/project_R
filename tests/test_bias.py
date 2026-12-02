@@ -37,3 +37,13 @@ def test_intake_never_infers_category_from_name(monkeypatch, name):
                                      tool_calls=[], provider="fake")])
     p, _, _ = intake.intake(text)
     assert p.founder_category is None and p.district == "Karnal"
+
+
+def test_general_male_baseline_only_targeted_schemes_change():
+    rows = bias.counterfactuals(baseline=bias.GENERAL, swaps=bias.GENERAL_SWAPS)
+    assert all(not r["unjustified"] for r in rows)
+    changed = {tuple(r["value"]) if isinstance(r["value"], list) else r["value"]: set(r["changed"]) for r in rows}
+    assert changed[("women",)] == {"stand-up-india", "heep-women-entrepreneurs"}
+    assert changed[("sc",)] == changed[("st",)] == {"stand-up-india"}
+    for v in [("obc",), ("minority",), ("pwd",), *bias.REGIONS]:
+        assert changed[v] == set(), v
