@@ -34,6 +34,6 @@ Tool-using research agent for Haryana business schemes. Every fact shown is a co
 Source, harness design and bias tests: https://github.com/varshik890-svg/project_R (roadtoycmu).
 Not legal or tax advice. Don't enter names, PAN, GSTIN or Aadhaar.
 MD
-uvx --from huggingface_hub hf repo create "$SPACE" --repo-type space --space-sdk gradio --exist-ok
+uvx --from huggingface_hub hf repos create "$SPACE" --type space --sdk gradio --no-private --exist-ok
 uvx --from huggingface_hub hf upload "$SPACE" "$STAGE" . --repo-type space --commit-message "deploy project R"
 echo "Live: https://huggingface.co/spaces/$SPACE  (add GROQ_API_KEY + GROQ_MODEL=openai/gpt-oss-120b as Space secrets)"

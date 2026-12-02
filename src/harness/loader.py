@@ -80,6 +80,10 @@ def check_record(record: Record, sources_dir="sources", allowlist_path="data/all
     prose: list[tuple[str, str, str | None]] = [("summary_plain", r.summary_plain, r.quote)]  # (label, text, own quote)
     if r.quote:
         quotes.append(("quote", r.quote))
+    if r.superseded_quote:
+        quotes.append(("superseded_quote", r.superseded_quote))
+    elif r.superseded_by:
+        errors.append("superseded_by needs a verbatim superseded_quote")
     if b:
         quotes.append(("benefit.quote", b.quote))
         prose.append(("benefit.text", b.text, b.quote))

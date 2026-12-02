@@ -95,7 +95,7 @@ def _evaluate(rec: Record, profile: Profile, derived: dict, today: date) -> Reco
     results = [eval_condition(c, profile, derived) for c in rec.conditions]
     fails = sum(r.state == "fail" for r in results)
     unknowns = sum(r.state == "unknown" for r in results)
-    if _expired(rec, today):
+    if _expired(rec, today) or rec.superseded_by:  # a quoted supersession wins even if an extension changed the date
         bucket = "expired"
     elif fails == 0 and unknowns == 0:
         bucket = "eligible"
@@ -108,6 +108,8 @@ def _evaluate(rec: Record, profile: Profile, derived: dict, today: date) -> Reco
     badges = sorted({s.tier for s in rec.sources})
     if rec.valid_to == "unknown":
         badges.append("validity_not_stated")
+    if rec.superseded_by:
+        badges.append("superseded")
     return RecordResult(record_id=rec.id, title=rec.title, bucket=bucket, conditions=results, badges=badges)
 
 

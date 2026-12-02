@@ -16,7 +16,7 @@ FounderCategory = Literal["women", "sc", "st", "obc", "minority", "ex_servicemen
 EnterpriseSize = Literal["micro", "small", "medium", "large"]
 BlockCategory = Literal["A", "B", "C", "D"]
 BenefitType = Literal["subsidy", "loan", "guarantee", "interest_subvention", "exemption", "reimbursement", "registration", "other"]
-Badge = Literal["official", "mirror", "live", "validity_not_stated"]
+Badge = Literal["official", "mirror", "live", "validity_not_stated", "superseded"]
 Bucket = Literal["eligible", "near_miss", "possibly", "not_eligible", "expired"]
 
 PROFILE_FIELDS = (
@@ -93,6 +93,8 @@ class Record(_M):
     sources: list[Source]
     valid_from: Optional[str] = None
     valid_to: str = "unknown"
+    superseded_by: Optional[str] = None  # id of the successor record
+    superseded_quote: Optional[str] = None  # verbatim official sentence that supersedes this record
     checked_on: str
     # size_tier only: the tier name and its numeric bounds (inclusive upper limits)
     size: Optional[EnterpriseSize] = None

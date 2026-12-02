@@ -22,3 +22,11 @@ def test_hero_matches_gold():
         if "distance" in exp:
             assert radar[rid].distance == exp["distance"]
     assert sorted(i for u in m.unlocks for i in u.record_ids) == GOLD["unlocks"]
+
+
+def test_superseded_is_expired_even_without_end_date():
+    records, blocks = loader.load_records(), loader.load_blocks()
+    heep = next(r for r in records if r.id == "heep-women-entrepreneurs")
+    undated = heep.model_copy(update={"valid_to": "unknown"})  # e.g. an extension moved the date
+    rr = rules.why_not(undated.id, bias.HERO, [undated], blocks)
+    assert rr.bucket == "expired" and "superseded" in rr.badges

@@ -119,7 +119,7 @@ recs.append(base(id="make-in-haryana-2026", title="Make in Haryana Industrial Po
     tags=["haryana", "policy"], sources=src(MIH)))
 for r in recs:
     if r["id"].startswith("heep-"):
-        r.setdefault("unmodelled_conditions", []).append({"text": SUPERSEDED, "quote": SUPERSEDED})
+        r["superseded_by"], r["superseded_quote"] = "make-in-haryana-2026", SUPERSEDED
         r.setdefault("unmodelled_conditions", []).append({"text": "The Haryana Enterprises & Employment Policy-2020 will be effective from 01st January, 2021 for a period of five years.", "quote": HEEP_VALID})
 for r in recs:
     (R/f"{r['id']}.yaml").write_text(yaml.safe_dump(r, sort_keys=False, allow_unicode=True), encoding="utf-8")

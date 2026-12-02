@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+from datetime import date
 import os
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ RECORDS = loader.load_records()
 BLOCKS = loader.load_blocks()
 INDEX = build_index(RECORDS)  # read-only, shared; all user state lives in gr.State
 BY_ID = {r.id: r for r in RECORDS}
-BADGE = {"official": "🟢 Official source", "mirror": "🔵 Mirror", "live": "🟠 Live, unreviewed", "validity_not_stated": "⚪ Validity not stated"}
+BADGE = {"official": "🟢 Official source", "mirror": "🔵 Mirror", "live": "🟠 Live, unreviewed", "validity_not_stated": "⚪ Validity not stated", "superseded": "⛔ Superseded"}
 ICON = {"pass": "✅", "fail": "❌", "unknown": "❔"}
 EDITABLE = ["district", "block", "activity", "sector", "turnover_inr", "investment_inr", "employees", "entity_type",
             "founder_category", "years_operating", "is_new_unit", "udyam_registered", "gst_registered"]
@@ -48,7 +49,13 @@ def render_profile(s: agent.AgentSession) -> str:
 
 def render_record(rr) -> str:
     rec = BY_ID.get(rr.record_id)
-    out = [f"#### {esc(rr.title)}  <small>{' · '.join(BADGE[b] for b in rr.badges)}</small>"]
+    out = [f"#### {esc(rr.title)}  <small>{' · '.join(BADGE[b] for b in rr.badges if b != 'superseded')}</small>"]
+    if rec and rec.superseded_by and rec.superseded_by in BY_ID:
+        succ = BY_ID[rec.superseded_by]
+        d = date.fromisoformat(succ.valid_from) if succ.valid_from else None
+        name = succ.title.split(" (")[0].replace(",", "")
+        when = f" ({d.day} {d:%B %Y})" if d else ""
+        out.append(f"⛔ **Superseded by {esc(name)}{when}**\n\n> “{esc(rec.superseded_quote)}”")
     if rec and rec.benefit:
         out.append(f"> “{esc(rec.benefit.quote)}”\n\n{esc(rec.benefit.text)}")
     for c in rr.conditions:
