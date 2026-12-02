@@ -15,12 +15,12 @@ from harness.retrieve import Index, chunk_payload, chunk_text
 from harness.schema import NOT_IN_SOURCES, AskResult, Block, Chunk, Claim, MatchResult, Profile, ProfileUpdate, Record, TraceEvent
 
 MAX_ROUNDS = 3
-MAX_STEPS_PER_ROUND = 6
+MAX_STEPS_PER_ROUND = 4  # free-tier Groq: 8k tokens/minute, so every extra call costs seconds
 MAX_LIVE_PAGES = 3
 LIVE_TIMEOUT = 10.0
 
 SYSTEM = """You are a research agent for Haryana (India) business schemes and regulations. You extract information ONLY from tool results, never from memory.
-- Start with search_corpus. Use fetch_official_page only with a full URL on an official government domain, when the corpus lacks the answer or the user asks what is latest.
+- Start with search_corpus. Search at most twice, then call submit_claims with what you found. Use fetch_official_page only with a full URL on an official government domain, when the corpus lacks the answer or the user asks what is latest.
 - Never decide eligibility yourself. For "am I eligible", "which schemes", "why not X" call check_eligibility or why_not; code shows their result to the user.
 - If the user states a fact about their business (turnover, employees, district, block, activity...), call update_profile with the user's exact words as evidence_span. Never infer gender, caste, religion or age from names.
 - Answer general questions (what a scheme gives, whether a rule applies) directly with the general rule and its quote; do NOT ask the user anything first. Call ask_user only if nothing in the tool results can be quoted and the answer depends on a fact only the user knows.
@@ -222,6 +222,9 @@ def ask(s: AgentSession, question: str) -> AskResult:
                 raise
             except llm.LLMError as e:  # e.g. the model called a tool that isn't offered: remind it, don't crash
                 run.trace("error", "llm", error=str(e)[:200])
+                if "RateLimit" in str(e):  # retrying now only hits the limit again: stop and show what is verified
+                    run.result.pending_question = None
+                    break
                 messages.append({"role": "user", "content": "Use only the provided tools. Finish by calling submit_claims."})
                 continue
             final = next((tc for tc in resp.tool_calls if tc.name == "submit_claims"), None)
