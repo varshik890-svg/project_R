@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Literal
 
-from harness import rules
+from harness import guard, rules
 from harness.schema import AskResult, MatchResult, TraceEvent
 
 if TYPE_CHECKING:
@@ -31,6 +31,9 @@ def _words(s: str) -> set[str]:
 
 
 def answer(session: AgentSession, question: str) -> AskResult:
+    refused, reason = guard.check(question)
+    if refused:
+        return AskResult(refused=True, reason=reason, trace=[TraceEvent(round=0, kind="refusal", name="guard", detail={"reason": reason})])
     kind = route(question)
     if kind == "eligibility":
         m = rules.match(session.profile, session.records, session.blocks)
