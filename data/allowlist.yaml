@@ -1,0 +1,27 @@
+# Official sources harness.capture may fetch. Host must end with a suffix or match exactly.
+domains_suffix: [".gov.in", ".nic.in"]
+domains_exact:
+  - myscheme.gov.in
+  - www.myscheme.gov.in
+  - udyamregistration.gov.in
+  - cbic-gst.gov.in
+  - www.cbic-gst.gov.in
+  - gst.gov.in
+  - www.gst.gov.in
+  - incometax.gov.in
+  - www.incometax.gov.in
+  - msme.gov.in
+  - www.msme.gov.in
+  - kviconline.gov.in
+  - www.cgtmse.in
+  - cgtmse.in
+  - www.standupmitra.in
+  - standupmitra.in
+  - pmfme.mofpi.gov.in
+  - haryanaindustries.gov.in
+  - msmeharyana.gov.in
+  - hsiidc.org.in
+  - investharyana.in
+  - wcdhry.gov.in
+  - egazette.gov.in
+site_search: {}
