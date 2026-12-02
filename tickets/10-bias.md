@@ -6,6 +6,6 @@
 
 **Blocked by:** 05, 07
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] tests pass and evals/bias.md written
+- [x] tests pass and evals/bias.md written

@@ -6,10 +6,10 @@
 
 **Blocked by:** 02, 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] tool allowlist enforced (unknown tool name → error result, not executed)
-- [ ] planted-injection page has no effect
-- [ ] fabricated claim is dropped and triggers a retry round
-- [ ] loop stops at 3 rounds
-- [ ] check_eligibility output equals rules.match
+- [x] tool allowlist enforced (unknown tool name → error result, not executed)
+- [x] planted-injection page has no effect
+- [x] fabricated claim is dropped and triggers a retry round
+- [x] loop stops at 3 rounds
+- [x] check_eligibility output equals rules.match

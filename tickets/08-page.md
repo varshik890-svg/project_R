@@ -6,7 +6,7 @@
 
 **Blocked by:** 06, 07
 
-**Status:** ready-for-agent
+**Status:** in-progress (shell committed; hero flow verified via handlers)
 
 - [ ] hero flow works end to end on FAKE_LLM
 - [ ] two sessions share no state
