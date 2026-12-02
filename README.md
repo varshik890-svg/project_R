@@ -2,7 +2,7 @@
 
 `roadtoycmu` · RTY Buildathon #2 · **Track 02: Research**
 
-**Live link:** _pending deploy (Hugging Face Space)_ · **Demo video:** _pending_ · **One-command local run:** see [How to run](#how-to-run)
+**Live link: https://project-r-08bk.onrender.com** (free tier: first load after idle takes ~30–60 s) · **Demo video:** _pending_ · **One-command local run:** see [How to run](#how-to-run)
 
 **What it does, in one line:** a small business owner in Haryana describes their business, and a tool-using AI agent researches official government sources to tell them which schemes they qualify for, which they are one step away from, and which tax thresholds apply. Every fact is shown as a word-for-word quote from an official source that code has checked. Anything it can't verify, it doesn't show.
 
