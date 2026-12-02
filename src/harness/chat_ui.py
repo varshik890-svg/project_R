@@ -329,6 +329,8 @@ def find_named_record(state: ChatState, message: str):
             continue
         names = {rec.id}
         names |= set(re.findall(r"\(([^)]+)\)", rec.title))
+        parts = rec.id.split("-")
+        names |= {"-".join(parts[:k]) for k in range(2, len(parts))}  # gst-registration-threshold -> "gst registration"
         if any(len(_squash(n)) >= 4 and _squash(n) in msg for n in names):
             hits.append(rec)
     return hits[0] if len(hits) == 1 else None
@@ -337,8 +339,21 @@ def find_named_record(state: ChatState, message: str):
 def scheme_card(state: ChatState, message: str) -> str | None:
     """'What does PM-FME give?' -> the record's own verified quotes (benefit, who can get it), simple words on top, Sources."""
     rec = find_named_record(state, message)
-    if rec is None or not (rec.benefit or rec.conditions):
+    if rec is None or not (rec.benefit or rec.conditions or rec.thresholds):
         return None
+    if rec.thresholds and not rec.benefit:  # a rule, not a scheme: show the rule itself
+        src = Sources()
+        n = _cite_record(src, rec, "official")
+        rule = [t.quote for t in rec.thresholds] + [u.quote for u in rec.unmodelled_conditions]
+        out = [f"### {esc(rec.title)} [{n}] · {BADGE['official']}"]
+        simple = simple_words(state, [rec.title] + rule)
+        if simple:
+            out.append(f"**In simple words**\n\n{esc(simple)}\n\n<small>AI explanation, checked against the official text below: "
+                       f"every number and scheme name in it appears in the government's words.</small>")
+        out.append("**The government's exact words**\n" + "\n".join(f"> “{esc(q)}” [{n}]" for q in rule))
+        out.append("<small>Want me to check it for *your* business? Tell me your yearly turnover.</small>")
+        out.append(src.render())
+        return "\n\n".join(out)
     src = Sources()
     status = "superseded" if rec.superseded_by else (
         "expired" if rec.valid_to not in ("unknown", "", None) and str(rec.valid_to) < datetime.now(IST).strftime("%Y-%m-%d") else "official")

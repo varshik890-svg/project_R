@@ -115,3 +115,9 @@ def test_named_expired_scheme_is_flagged(app_mod):
     if rec is not None:
         out = chat_ui.scheme_card(st, "what is heep-women-entrepreneurs")
         assert "not current" in out
+
+
+def test_gst_question_answers_with_the_rule(app_mod):
+    st = app_mod.new_state()
+    out = chat_ui.respond(st, "Do I need GST registration?")
+    assert "40" in out and "**Sources**" in out and chat_ui.facts_cited_ok(out) and "gstcouncil" in out
