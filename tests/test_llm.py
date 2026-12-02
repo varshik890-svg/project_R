@@ -162,3 +162,14 @@ def test_bad_tool_arguments_dropped(monkeypatch):
     r = llm._call("ollama", [{"role": "user", "content": "x"}], None)
     assert [c.id for c in r.tool_calls] == ["2"]
     assert "bad_tool_args" in llm.LOG_PATH.read_text(encoding="utf-8")
+
+
+def test_pasted_key_whitespace_and_quotes_are_cleaned(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", ' "gsk_abc123"\n')
+    assert llm._config("groq")[1] == "gsk_abc123"
+
+
+def test_no_ollama_on_render(monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    assert llm.available_providers() == ["groq"]

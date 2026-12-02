@@ -17,6 +17,7 @@ from harness.retrieve import build_index
 RECORDS = loader.load_records()
 BLOCKS = loader.load_blocks()
 INDEX = build_index(RECORDS)  # read-only and shared; all user state lives in gr.State
+print(f"[project R] providers={__import__('harness.llm').llm.available_providers()} records={len(RECORDS)} blocks={len(BLOCKS)}", flush=True)  # no secrets
 
 
 def new_state() -> chat_ui.ChatState:

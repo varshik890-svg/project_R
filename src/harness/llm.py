@@ -96,16 +96,22 @@ class Session:
 
 
 # ---- providers ----
+def _clean(v: str | None) -> str:
+    """Pasted secrets often carry a newline, spaces or quotes; httpx rejects them as an illegal header (APIConnectionError)."""
+    return (v or "").strip().strip("'\"").strip()
+
+
 def _config(provider: str) -> tuple[str, str, str]:
     if provider == "groq":
-        return ("https://api.groq.com/openai/v1", os.getenv("GROQ_API_KEY", ""),
-                os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b")
+        return ("https://api.groq.com/openai/v1", _clean(os.getenv("GROQ_API_KEY")),
+                _clean(os.getenv("GROQ_MODEL")) or "openai/gpt-oss-120b")
     return (os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434/v1", "ollama",
             os.getenv("OLLAMA_MODEL") or "gemma4:e4b")
 
 
 def available_providers() -> list[str]:
-    return (["groq"] if os.getenv("GROQ_API_KEY") else []) + ["ollama"]
+    local = [] if (os.getenv("NO_OLLAMA") or os.getenv("RENDER")) else ["ollama"]  # hosted: no local model exists
+    return (["groq"] if _clean(os.getenv("GROQ_API_KEY")) else []) + local
 
 
 def _call(provider: str, messages: list[dict], tools: list[dict] | None) -> LLMResponse:
@@ -200,7 +206,7 @@ def _complete(messages: list[dict], tools: list[dict] | None, pin_provider: str 
                         if type(e2).__name__ != "RateLimitError" or attempt == int(os.getenv("RATE_LIMIT_RETRIES", "1")) - 1:
                             raise
         except Exception as e:  # network, timeout, API error: try the next provider
-            log("llm_call", provider=p, model=model, ok=False, error=type(e).__name__,
+            log("llm_call", provider=p, model=model, ok=False, error=type(e).__name__, cause=type(e.__cause__).__name__ if e.__cause__ else None,
                 latency_ms=round((time.perf_counter() - t0) * 1000))
             last = e
             continue
