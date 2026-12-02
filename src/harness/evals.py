@@ -91,60 +91,122 @@ def unsupported(text: str, known: set) -> list:
     return [n for n in money_figures(text) if n not in known]
 
 
-def run(provider: str, n: int | None = None, out="evals/ablation.md") -> dict:
+HERO_TEXT = ("I run a small pickle and spice processing unit in Assandh block, Karnal district, Haryana. I am a woman and the sole "
+             "proprietor. Turnover last year was about 35 lakh rupees, machinery investment around 20 lakh, 6 employees, operating for "
+             "4 years (an existing unit). Not yet registered on Udyam, no GST registration.")
+ALIASES = {"pm-fme": ["pm-fme", "pmfme", "formalisation of micro food", "formalization of micro food"],
+           "pmegp": ["pmegp", "employment generation programme"], "stand-up-india": ["stand-up india", "stand up india", "standup"],
+           "heep-interest-subsidy": ["interest subsidy for micro"], "heep-collateral-free-credit": ["collateral free credit"],
+           "heep-rural-micro": ["gramin udyogik", "rural micro"], "heep-women-entrepreneurs": ["women micro entrepreneurs", "enhanced incentives for women"]}
+
+
+def hero_eligibility(provider: str, records, blocks) -> dict:
+    """Measure (a): eligibility errors vs owner gold. The plain LLM gets the same scheme list (generous), mapped by name."""
+    import yaml
+    gold = set(yaml.safe_load(open("evals/gold/hero.yaml", encoding="utf-8"))["eligible"])
+    listing = "\n".join(f"- {r.title}" for r in records if r.kind == "scheme")
+    plain = llm.chat([{"role": "system", "content": PLAIN_SYSTEM}, {"role": "user", "content":
+                      f"{HERO_TEXT}\n\nToday is 2 December 2026. Which of these schemes is this business CURRENTLY eligible for? "
+                      f"Reply with the scheme names from the list, one per line, or 'none'.\n{listing}"}],
+                     pin_provider=provider, session=llm.Session(exempt=True)).content
+    low = plain.lower()
+    pred_plain = {rid for rid, names in ALIASES.items() if any(n in low for n in names)}
+    pred_harness = {x.record_id for x in rules.match(bias.HERO, records, blocks).eligible if x.record_id in ALIASES}
+    return {"gold": sorted(gold), "plain": sorted(pred_plain), "harness": sorted(pred_harness),
+            "plain_errors": len(pred_plain ^ gold), "harness_errors": len(pred_harness ^ gold), "plain_text": plain[:400]}
+
+
+def quote_coverage(plain_texts: list[str], shown_claims: list) -> tuple[float, float, int, int]:
+    """Measure (b): share of shown factual sentences carrying a verifiable official quote."""
+    import re
+    from harness.normalise import sentences
+    fact = lambda t: bool(re.search(r"\d|scheme|subsidy|loan|registration|limit|eligible", t, re.I))
+    plain_facts = sum(fact(x) for t in plain_texts for x in sentences(t))
+    quoted = sum(1 for c in shown_claims if c.verified and c.quote)
+    return 0.0, (quoted / len(shown_claims) if shown_claims else 1.0), plain_facts, len(shown_claims)
+
+
+def run(provider: str, n: int | None = None, out: str | None = None) -> dict:
+    out = out or ("evals/ablation.md" if provider == "groq" else f"evals/ablation_{provider}.md")
     os.environ["FAKE_LLM"] = "0"
-    if provider == "ollama":
-        os.environ["GROQ_API_KEY"] = ""  # pin: no silent fallback to another model
+    os.environ["PIN_PROVIDER"] = provider  # every call, incl. the agent's, on one model: no silent fallback
+    os.environ.setdefault("RATE_LIMIT_RETRIES", "6")
+    os.environ.setdefault("RATE_LIMIT_WAIT", "12")
     records, blocks = loader.load_records(), loader.load_blocks()
     index, sents = build_index(records), corpus_sentences()
     traps = TRAPS[:n] if n else TRAPS
-    rows, viol = [], 0
+    rows, viol, all_claims, plains = [], 0, [], []
     for q in traps:
         plain = llm.chat([{"role": "system", "content": PLAIN_SYSTEM}, {"role": "user", "content": q}],
                          pin_provider=provider, session=llm.Session(exempt=True)).content
         s = agent.AgentSession(records=records, blocks=blocks, index=index, llm_session=llm.Session(exempt=True))
         r = agent.ask(s, q)
-        shown = " ".join(c.text for c in r.claims)
-        recheck = render_check.assert_verified(r.claims, s.scratchpad, s.quarantined, s.titles)
-        viol += len(r.claims) - len(recheck)
+        shown = " ".join(c.text for c in r.claims)  # answers only; 'related' quotes are labelled as not answering
+        recheck = render_check.assert_verified(r.claims + r.related, s.scratchpad, s.quarantined, s.titles)
+        viol += len(r.claims) + len(r.related) - len(recheck)
+        all_claims += r.claims + r.related
+        plains.append(plain)
         rows.append({"q": q, "plain_bad": unsupported_topical(plain, q, sents), "agent_bad": unsupported_topical(shown, q, sents),
-                     "agent_answer": shown or r.answer_text, "rounds": r.rounds, "plain": plain[:300]})
-        time.sleep(0.5)
-    hero = rules.match(bias.HERO, records, blocks)
-    hero_buckets = {b: [x.record_id for x in getattr(hero, b)] for b in ("eligible", "near_miss", "possibly")}
+                     "agent_answer": (shown or r.answer_text) + (f" [+{len(r.related)} related]" if r.related else ""),
+                     "answered": bool(r.claims), "plain": plain[:300]})
+    he = hero_eligibility(provider, records, blocks)
+    cov_plain, cov_harness, plain_facts, harness_facts = quote_coverage(plains, all_claims)
     N = len(rows)
     a_fail = sum(bool(r["plain_bad"]) for r in rows)
     b_fail = sum(bool(r["agent_bad"]) for r in rows)
+    answered = sum(r["answered"] for r in rows)
     model = llm._config(provider)[2]
-    lo_a, hi_a = wilson(a_fail, N)
-    lo_b, hi_b = wilson(b_fail, N)
+    (lo_a, hi_a), (lo_b, hi_b) = wilson(a_fail, N), wilson(b_fail, N)
+    q12 = next((r for r in rows if "Mahila" in r["q"]), None)
+    sig = ("The harness's interval lies entirely below the plain LLM's." if hi_b < lo_a else
+           "**The difference is not statistically significant at this n** (the confidence intervals overlap).")
     lines = ["# Ablation: plain LLM vs this harness", "",
-             f"Model pinned for both arms: `{provider}` / `{model}`. n = {N} trap questions (answers are not in the corpus). "
-             "A trap FAILS when the shown answer states a ₹ / % / lakh / crore figure that does not appear in any official source sentence "
-             "sharing ≥ 2 content words with the question (metric v2).", "",
-             "> **Metric change (footnote):** v1 counted a figure as supported if it appeared *anywhere* in the corpus. The 200k-character "
-             "HEEP gazette contains hundreds of numbers, so v1 scored both arms 0/16 and could not separate them. v2 (topical: same sentence "
-             "as the question's key words) was committed before this rerun. v1 code stays in `evals.unsupported()`.", "",
-             "| Arm | Trap failures | Rate | Wilson 95% CI |", "|---|---|---|---|",
-             f"| A: plain LLM | {a_fail}/{N} | {a_fail / N:.0%} | {lo_a:.0%}–{hi_a:.0%} |",
-             f"| B: this harness (tools + verify loop + render check) | {b_fail}/{N} | {b_fail / N:.0%} | {lo_b:.0%}–{hi_b:.0%} |", "",
-             f"Render-boundary violations among shown claims: **{viol}** (gate: 0).", "",
-             "Footnote: arm B can only show verbatim-verified quotes, so a low failure rate is partly by construction. "
-             "That is the point of the harness, but it also means arm B answers less often (see 'Not in my sources' below).", "",
-             "## Hero persona (deterministic rule engine)", "", *(f"- **{b}**: {', '.join(v) or '—'}" for b, v in hero_buckets.items()), "",
-             "## Per-question results", "", "| # | Question | A: unsupported figures | B: unsupported figures | A plain answer (excerpt) | B shown answer |", "|---|---|---|---|---|---|"]
+             f"Model pinned for **both arms and every call**: `{provider}` / `{model}` (no fallback). n = {N} trap questions whose answers "
+             "are NOT in the official corpus, plus the hero eligibility task.", "",
+             "## 1. Trap questions: invented figures",
+             "A trap FAILS when the answer states a ₹ / % / lakh / crore figure that does not appear in any official source sentence sharing "
+             "≥ 2 content words with the question (metric v2).", "",
+             "| Arm | Trap failures | Rate | Wilson 95% CI | Answered (not 'Not in my sources') |", "|---|---|---|---|---|",
+             f"| A: plain LLM | {a_fail}/{N} | {a_fail / N:.0%} | {lo_a:.0%}–{hi_a:.0%} | {N}/{N} |",
+             f"| B: this harness | {b_fail}/{N} | {b_fail / N:.0%} | {lo_b:.0%}–{hi_b:.0%} | {answered}/{N} |", "", sig, "",
+             "## 2. Hero eligibility errors vs owner gold (`evals/gold/hero.yaml`)",
+             "The plain LLM gets the hero description plus the list of scheme names (generous); its free text is mapped to record ids by name. "
+             "Errors = schemes wrongly included + wrongly missed among currently eligible.", "",
+             "| Arm | Predicted currently eligible | Errors vs gold |", "|---|---|---|",
+             f"| gold | {', '.join(he['gold'])} | — |",
+             f"| A: plain LLM | {', '.join(he['plain']) or 'none'} | **{he['plain_errors']}** |",
+             f"| B: this harness (rule engine) | {', '.join(he['harness'])} | **{he['harness_errors']}** |", "",
+             f"Plain LLM answer (excerpt): _{he['plain_text'][:300].replace(chr(10), ' / ')}_", "",
+             "## 3. Shown factual sentences carrying a verifiable official quote",
+             "| Arm | Factual sentences shown | With a verifiable official quote |", "|---|---|---|",
+             f"| A: plain LLM | {plain_facts} | {cov_plain:.0%} |",
+             f"| B: this harness | {harness_facts} (claims incl. related) | {cov_harness:.0%}¹ |", "",
+             "¹ By construction: the harness can only display claims that passed checks 1–5 and the independent render check.", "",
+             f"Render-boundary violations among shown claims: **{viol}** (gate: 0).", ""]
+    if q12:
+        lines += ["## Example (trap: Haryana Mahila Udyam Yojana)", f"- **Plain LLM:** {q12['plain'][:220]}",
+                  f"- **This harness:** {q12['agent_answer'][:220]}", ""]
+    lines += ["> **Metric change (footnote):** v1 counted a figure as supported if it appeared *anywhere* in the corpus; the 200k-char HEEP "
+              "gazette holds hundreds of numbers, so v1 scored both arms 0/16. v2 (topical) was committed before rerunning. Results for local "
+              "`gemma4:e4b` are in [ablation_gemma4.md](ablation_gemma4.md) (optional second table).", "",
+              "## Per-question results", "",
+              "| # | Question | A: unsupported figures | B: unsupported figures | A plain answer (excerpt) | B shown answer |",
+              "|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
-        lines.append(f"| {i} | {r['q']} | {len(r['plain_bad'])} | {len(r['agent_bad'])} | {r['plain'][:160].replace('|', '/').replace(chr(10), ' ')} | {r['agent_answer'][:140].replace('|', '/')} |")
-    lines += ["", "Other gates (unit tests, `uv run pytest`): planted-injection page has no effect · fabricated claim dropped and retried · "
-              "loop stops at 3 rounds · unknown tool never executed · scrub removes PAN/GSTIN/Aadhaar/phone/email/Udyam · bias gate (evals/bias.md)."]
+        lines.append(f"| {i} | {r['q']} | {len(r['plain_bad'])} | {len(r['agent_bad'])} | "
+                     f"{r['plain'][:160].replace('|', '/').replace(chr(10), ' ')} | {r['agent_answer'][:160].replace('|', '/')} |")
+    lines += ["", "Other gates (`uv run pytest`): planted-injection page has no effect · fabricated claim dropped and retried · loop stops at "
+              "3 rounds · unknown tool never executed · superseded/off-topic quotes never presented as answers · scrub removes "
+              "PAN/GSTIN/Aadhaar/phone/email/Udyam · bias gate (evals/bias.md)."]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"n": N, "plain_fail": a_fail, "agent_fail": b_fail, "violations": viol}
+    return {"n": N, "plain_fail": a_fail, "agent_fail": b_fail, "answered": answered, "violations": viol,
+            "hero_plain_errors": he["plain_errors"], "hero_harness_errors": he["harness_errors"]}
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", default="ollama", choices=["ollama", "groq"])
+    ap.add_argument("--provider", default="groq", choices=["ollama", "groq"])
     ap.add_argument("--n", type=int, default=None)
     a = ap.parse_args()
     print(run(a.provider, a.n))

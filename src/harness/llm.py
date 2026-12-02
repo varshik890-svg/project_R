@@ -171,6 +171,7 @@ def _complete(messages: list[dict], tools: list[dict] | None, pin_provider: str 
         log("llm_call", provider=hit["provider"], cached=True)
         return _from_dict(hit)
 
+    pin_provider = pin_provider or os.getenv("PIN_PROVIDER") or None  # evals pin the whole run, incl. agent calls
     if pin_provider:
         if pin_provider not in ("groq", "ollama"):
             raise ValueError(f"unknown provider {pin_provider!r}")
@@ -190,8 +191,14 @@ def _complete(messages: list[dict], tools: list[dict] | None, pin_provider: str 
             except Exception as e:  # free-tier 429s clear in seconds: one short wait beats a weaker fallback model
                 if type(e).__name__ != "RateLimitError":
                     raise
-                time.sleep(float(os.getenv("RATE_LIMIT_WAIT", "4")))
-                resp = _call(p, messages, tools)
+                for attempt in range(int(os.getenv("RATE_LIMIT_RETRIES", "1"))):  # evals raise this: they must not fall back
+                    time.sleep(float(os.getenv("RATE_LIMIT_WAIT", "4")))
+                    try:
+                        resp = _call(p, messages, tools)
+                        break
+                    except Exception as e2:
+                        if type(e2).__name__ != "RateLimitError" or attempt == int(os.getenv("RATE_LIMIT_RETRIES", "1")) - 1:
+                            raise
         except Exception as e:  # network, timeout, API error: try the next provider
             log("llm_call", provider=p, model=model, ok=False, error=type(e).__name__,
                 latency_ms=round((time.perf_counter() - t0) * 1000))
