@@ -109,3 +109,19 @@ def test_fetch_refuses_non_allowlisted(session):
     r = agent.ask(session, "news?")
     call = [e for e in r.trace if e.name == "fetch_official_page"][0]
     assert "refused" in call.detail["result"]
+
+
+def test_llm_error_mid_loop_recovers(session, monkeypatch):
+    calls = {"n": 0}
+    real = llm.chat
+
+    def flaky(messages, **k):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise llm.LLMError("all providers failed (groq): BadRequestError")
+        return real(messages, **k)
+
+    monkeypatch.setattr(agent.llm, "chat", flaky)
+    llm.set_fake_script([_tool("search_corpus", query="capital subsidy"), _claims(GOOD)])
+    r = agent.ask(session, "What capital subsidy is there in category D blocks?")
+    assert any(e.kind == "error" and e.name == "llm" for e in r.trace) and [c.text for c in r.claims] == [GOOD["text"]]

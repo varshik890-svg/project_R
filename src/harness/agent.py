@@ -216,7 +216,14 @@ def ask(s: AgentSession, question: str) -> AskResult:
     for run.round in range(1, MAX_ROUNDS + 1):
         draft = None
         for _ in range(MAX_STEPS_PER_ROUND):
-            resp = llm.chat(messages, tools=TOOLS, session=s.llm_session)
+            try:
+                resp = llm.chat(messages, tools=TOOLS, session=s.llm_session)
+            except llm.SessionLimit:
+                raise
+            except llm.LLMError as e:  # e.g. the model called a tool that isn't offered: remind it, don't crash
+                run.trace("error", "llm", error=str(e)[:200])
+                messages.append({"role": "user", "content": "Use only the provided tools. Finish by calling submit_claims."})
+                continue
             final = next((tc for tc in resp.tool_calls if tc.name == "submit_claims"), None)
             if final is not None:
                 draft = _parse_claims(json.dumps(final.arguments))
