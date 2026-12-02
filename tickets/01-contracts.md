@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] normalise.verify_span(span, source_text) returns (ok, reason) for checks 1–5, each with a passing and failing test
-- [ ] loader --check exits non-zero on a record with a twisted number, dropped negator, widened scope or quarantined quote
-- [ ] fixtures: 3 records + 1 source text in tests/fixtures
+- [x] normalise.verify_span(span, source_text) returns (ok, reason) for checks 1–5, each with a passing and failing test
+- [x] loader --check exits non-zero on a record with a twisted number, dropped negator, widened scope or quarantined quote
+- [x] fixtures: 3 records + 1 source text in tests/fixtures

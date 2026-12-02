@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] non-allowlisted URL is refused (test)
-- [ ] a planted 'ignore previous instructions…' sentence lands in quarantine, not in text (test)
-- [ ] timeout enforced
+- [x] non-allowlisted URL is refused (test)
+- [x] a planted 'ignore previous instructions…' sentence lands in quarantine, not in text (test)
+- [x] timeout enforced

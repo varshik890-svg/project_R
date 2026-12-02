@@ -6,8 +6,8 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] scrub unit tests for all 6 identifier kinds
-- [ ] fallback to Ollama when Groq fails; pin_provider raises instead
-- [ ] FAKE_LLM returns scripted tool calls
+- [x] scrub unit tests for all 6 identifier kinds
+- [x] fallback to Ollama when Groq fails; pin_provider raises instead
+- [x] FAKE_LLM returns scripted tool calls

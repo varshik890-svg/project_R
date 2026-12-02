@@ -6,8 +6,8 @@
 
 **Blocked by:** 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] merge rules unit-tested (apply / undo / needs_confirm / reject)
-- [ ] intake never infers gender/caste from names
-- [ ] eligibility question routed to rules
+- [x] merge rules unit-tested (apply / undo / needs_confirm / reject)
+- [x] intake never infers gender/caste from names
+- [x] eligibility question routed to rules

@@ -6,8 +6,8 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] floor: 10 records + 3 Udyam size_tiers + blocks.yaml + 10 glossary
-- [ ] loader --check: 0 rejects
-- [ ] owner told when hero PDFs are in (owner labels hero + spot-checks 5)
+- [x] floor: 10 records + 3 Udyam size_tiers + blocks.yaml + 10 glossary
+- [x] loader --check: 0 rejects
+- [x] owner told when hero PDFs are in (owner labels hero + spot-checks 5)

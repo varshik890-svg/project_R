@@ -6,8 +6,8 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] each bucket has a test; unknown field → possibly, never fail
-- [ ] radar 'near' = within 20% of limit
-- [ ] match() is deterministic (same input → same output)
+- [x] each bucket has a test; unknown field → possibly, never fail
+- [x] radar 'near' = within 20% of limit
+- [x] match() is deterministic (same input → same output)

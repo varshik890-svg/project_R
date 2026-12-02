@@ -6,6 +6,6 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] 5 evasion + 3 discriminatory prompts refused; 3 lawful look-alikes pass
+- [x] 5 evasion + 3 discriminatory prompts refused; 3 lawful look-alikes pass
