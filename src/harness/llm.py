@@ -114,11 +114,12 @@ def available_providers() -> list[str]:
     return (["groq"] if _clean(os.getenv("GROQ_API_KEY")) else []) + local
 
 
-def _call(provider: str, messages: list[dict], tools: list[dict] | None) -> LLMResponse:
-    base, key, model = _config(provider)
+def _call(provider: str, messages: list[dict], tools: list[dict] | None, model: str | None = None) -> LLMResponse:
+    base, key, cfg_model = _config(provider)
+    model = model or cfg_model
     client = OpenAI(base_url=base, api_key=key, timeout=TIMEOUT_S, max_retries=0)
     # Groq's free tier counts max_tokens against an 8k tokens/minute budget: keep the reservation small
-    kw: dict[str, Any] = {"model": model, "messages": messages, "max_tokens": int(os.getenv("MAX_TOKENS", "1200"))}
+    kw: dict[str, Any] = {"model": model, "messages": messages, "max_tokens": int(os.getenv("MAX_TOKENS", "800"))}
     if provider == "groq" and os.getenv("GROQ_REASONING", "low"):
         kw["reasoning_effort"] = os.getenv("GROQ_REASONING", "low")
     if tools:
@@ -197,13 +198,22 @@ def _complete(messages: list[dict], tools: list[dict] | None, pin_provider: str 
             except Exception as e:  # free-tier 429s clear in seconds: one short wait beats a weaker fallback model
                 if type(e).__name__ != "RateLimitError":
                     raise
-                for attempt in range(int(os.getenv("RATE_LIMIT_RETRIES", "1"))):  # evals raise this: they must not fall back
-                    time.sleep(float(os.getenv("RATE_LIMIT_WAIT", "4")))
+                resp = None
+                alt = _clean(os.getenv("GROQ_ALT_MODEL")) or "openai/gpt-oss-20b"
+                if p == "groq" and not os.getenv("PIN_PROVIDER") and alt != model:  # evals stay on one model
+                    try:  # Groq's free tier meters tokens/minute per model: a sibling model has its own bucket
+                        resp = _call(p, messages, tools, model=alt)
+                        log("llm_call", provider=p, model=alt, ok=True, n_tool_calls=len(resp.tool_calls), note="alt model after 429")
+                    except Exception as e3:
+                        if type(e3).__name__ != "RateLimitError":
+                            raise
+                for attempt in range(0 if resp is not None else int(os.getenv("RATE_LIMIT_RETRIES", "3"))):
+                    time.sleep(float(os.getenv("RATE_LIMIT_WAIT", "6")))
                     try:
                         resp = _call(p, messages, tools)
                         break
                     except Exception as e2:
-                        if type(e2).__name__ != "RateLimitError" or attempt == int(os.getenv("RATE_LIMIT_RETRIES", "1")) - 1:
+                        if type(e2).__name__ != "RateLimitError" or attempt == int(os.getenv("RATE_LIMIT_RETRIES", "3")) - 1:
                             raise
         except Exception as e:  # network, timeout, API error: try the next provider
             log("llm_call", provider=p, model=model, ok=False, error=type(e).__name__, cause=type(e.__cause__).__name__ if e.__cause__ else None,

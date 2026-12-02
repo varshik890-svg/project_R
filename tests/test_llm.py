@@ -173,3 +173,23 @@ def test_no_ollama_on_render(monkeypatch):
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     assert llm.available_providers() == ["groq"]
+
+
+def test_rate_limit_tries_sibling_groq_model_first(monkeypatch):
+    class RateLimitError(Exception):
+        pass
+    seen = []
+
+    def fake_call(provider, messages, tools, model=None):
+        seen.append(model)
+        if model is None:
+            raise RateLimitError()
+        return llm.LLMResponse(content="ok", tool_calls=[], provider=provider)
+
+    monkeypatch.setenv("FAKE_LLM", "0")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setenv("RENDER", "1")
+    monkeypatch.delenv("PIN_PROVIDER", raising=False)
+    monkeypatch.setattr(llm, "_call", fake_call)
+    assert llm.chat([{"role": "user", "content": "hi"}]).content == "ok"
+    assert seen == [None, "openai/gpt-oss-20b"]

@@ -81,7 +81,7 @@ class _Run:
 
     # ---- tools ----
     def search_corpus(self, query: str) -> str:
-        hits = self.s.index.search(query, k=4)
+        hits = self.s.index.search(query, k=3)
         for c, _ in hits:
             self.s.scratchpad[c.chunk_id] = c
         return chunk_payload([c for c, _ in hits]) if hits else json.dumps({"result": "no matching chunks"})
