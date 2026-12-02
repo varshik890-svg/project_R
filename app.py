@@ -3,6 +3,11 @@ from __future__ import annotations
 
 import html
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "src"))  # Hugging Face Space runs app.py without installing the package
+os.chdir(Path(__file__).parent)  # data/ and sources/ are relative paths
 
 import gradio as gr
 
@@ -142,7 +147,10 @@ def on_ask(q, s):
     s = s or new_session()
     if not (q or "").strip():
         return s, "", "", render_profile(s), gr.update()
-    r = chat_router.answer(s, q)
+    try:
+        r = chat_router.answer(s, q)
+    except Exception as e:  # no provider reachable / quota: never show an unverified answer
+        return s, f"⚠️ The research model is unavailable right now ({type(e).__name__}). Eligibility results above still work: they need no LLM.", "", render_profile(s), gr.update()
     m = rules.match(s.profile, RECORDS, BLOCKS) if any(u.action == "applied" for u in r.profile_updates) else None
     return s, render_answer(r), render_trace(r), render_profile(s), (render_match(m) if m else gr.update())
 
