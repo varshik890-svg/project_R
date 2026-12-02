@@ -5,7 +5,9 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))  # the server may run in UTC; users are in Haryana
 from urllib.parse import urlparse
 
 from harness import agent, chat_router, guard, intake, llm, profile_store, rules
@@ -111,7 +113,7 @@ def render_profile(p: Profile) -> str:
         when = ""
         if prov:
             try:
-                when = datetime.fromisoformat(prov.at).astimezone().strftime("%H:%M")
+                when = datetime.fromisoformat(prov.at).astimezone(IST).strftime("%H:%M")
             except ValueError:
                 when = ""
         src = f"your message {when}".strip() if prov and prov.source in ("chat", "text") else (prov.source if prov else "")
