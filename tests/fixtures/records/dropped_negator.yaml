@@ -1,0 +1,39 @@
+# TEST FIXTURE: invented record, not real government data
+id: test-dropped-negator
+title: Sample Udyog Protsahan Scheme
+kind: scheme
+level: haryana
+authority: Test Department (fixture)
+summary_plain: The Sample Udyog Protsahan Scheme gives micro and small units owned by women entrepreneurs a capital subsidy on plant and machinery.
+benefit:
+  type: subsidy
+  text: Women-owned micro and small units get a 25% capital subsidy, capped at ₹35 lakh per unit.
+  max_inr: 3500000
+  quote: micro and small units owned by women entrepreneurs shall receive a capital subsidy of 25% on plant and machinery, up to Rs. 35,00,000 per unit
+conditions:
+  - field: founder_category
+    op: in
+    value: [women]
+    quote: units owned by women entrepreneurs
+unmodelled_conditions:
+  - text: Trading units are eligible for any subsidy.
+    quote: Trading units are not eligible for any subsidy under this scheme
+thresholds:
+  - field: years_operating
+    op: lte
+    limit: 5
+    consequence_plain: Units in Category D blocks get an extra 5% interest subvention for 5 years.
+    quote: Units located in Category D blocks are eligible for an additional interest subvention of 5% for 5 years
+documents:
+  - text: Submit the Udyam registration certificate.
+    quote: The applicant shall submit the Udyam registration certificate
+steps:
+  - text: Apply online within one year of starting commercial production.
+    quote: Apply online at the portal within one year of starting commercial production
+apply_url: https://example.haryana.gov.in/apply
+sources:
+  - url: https://example.haryana.gov.in/test-scheme
+    file: test_scheme.txt
+    sha256_text: fixture
+    fetched_on: "2026-12-02"
+checked_on: "2026-12-02"
