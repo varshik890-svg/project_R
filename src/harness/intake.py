@@ -25,7 +25,9 @@ SYSTEM = f"""Extract facts about the user's business from their text into JSON: 
 - Allowed fields: {", ".join(PROFILE_FIELDS)}.
 - Extract ONLY facts the text states. If a fact is not stated, leave it out. Do not guess.
 - evidence_span = the exact words copied from the text that state the fact.
-- Amounts (*_inr) in rupees as written (e.g. "35 lakh"). activity: manufacturing, services or trading.
+- Amounts (*_inr) in rupees as written (e.g. "35 lakh"). If only monthly sales are given, turnover_inr = 12 x the monthly figure (span = the monthly phrase).
+- employees = the number of workers/employees/staff mentioned. sector = "food_processing" for food, pickles, spices, papad, snacks, dairy, bakery or similar processing.
+- activity: manufacturing, services or trading ("I make ..." = manufacturing).
   entity_type: proprietorship, partnership, llp, private_limited, public_limited, cooperative, shg, other.
 - NEVER infer gender, caste or category from personal names. Never output religion.
   founder_category (women, sc, st, obc, minority, ex_servicemen, pwd, general) only if the text states it,
