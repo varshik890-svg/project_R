@@ -151,6 +151,46 @@ class _Run:
         return out
 
 
+_NOT_NAMES = {"what", "how", "which", "does", "do", "is", "are", "can", "exactly", "haryana", "india", "i", "we", "my", "the",
+              "if", "when", "where", "who", "will", "should", "any", "under", "in", "for", "a", "an"}
+_ASKS_NUMBER = re.compile(r"\b(how much|how many|percentage|percent|rate|fee|amount|rupees|limit|cost|ceiling|maximum|minimum)\b", re.I)
+_ASKS_DATE = re.compile(r"\b(last date|deadline|till when|until when|closing date|due date)\b", re.I)
+_DATE_WORDS = re.compile(r"\b(last date|deadline|till|until|upto|up to|closing|due|valid)\b", re.I)
+
+
+def _names(question: str) -> set[str]:
+    """Scheme/proper names the user asked about (PM-FME, Mudra, CGTMSE, Stand-Up India...)."""
+    toks = re.findall(r"\b[A-Z][A-Za-z]*(?:-[A-Za-z]+)*\b", question)
+    return {t.lower() for t in toks if t.lower() not in _NOT_NAMES}
+
+
+def answers(question: str, claim: Claim, s: "AgentSession") -> bool:
+    """Deterministic relevance gate: a true quote about something else is 'related', not an answer."""
+    chunk = s.scratchpad.get(claim.chunk_id)
+    context = (claim.text + " " + " ".join(s.titles.get(r, "") for r in (chunk.record_ids if chunk else []))).lower()
+    names = _names(question)
+    if names and not any(n in context for n in names):
+        return False
+    if _ASKS_DATE.search(question) and not (_DATE_WORDS.search(claim.text) and re.search(r"\d", claim.text)):
+        return False
+    if _ASKS_NUMBER.search(question) and not re.search(r"\d", claim.text):
+        return False
+    return True
+
+
+def _record_status(s: "AgentSession", claim: Claim) -> str | None:
+    """'superseded' / 'expired' when every record behind the claim's chunk is no longer current."""
+    chunk = s.scratchpad.get(claim.chunk_id)
+    recs = [r for r in s.records if chunk and r.id in chunk.record_ids and r.kind != "glossary"]  # glossary defines terms; it says nothing about currency
+    if not recs:
+        return None
+    if all(r.superseded_by for r in recs):
+        return "superseded"
+    if all(rules._expired(r, rules.date.today()) or r.superseded_by for r in recs):
+        return "expired"
+    return None
+
+
 def _parse_claims(content: str) -> list[Claim] | None:
     m = re.search(r"\{.*\}", content or "", re.S)
     if not m:
@@ -212,7 +252,14 @@ def ask(s: AgentSession, question: str) -> AskResult:
                              "\nFix them by quoting the chunk verbatim and restating only what it says, search or fetch again, "
                              "or leave them out. Return the full JSON again (verified claims too)."})
     run.result.rounds = run.round
-    run.result.claims = render_check.assert_verified(list(kept.values()), s.scratchpad, s.quarantined, s.titles)
+    shown = render_check.assert_verified(list(kept.values()), s.scratchpad, s.quarantined, s.titles)
+    for c in shown:
+        status = _record_status(s, c)
+        if status:
+            c.badge = status  # never presented as a current answer
+        (run.result.claims if not status and answers(question, c, s) else run.result.related).append(c)
+    if run.result.related:
+        run.trace("relevance", moved_to_related=[f"{c.badge}: {c.text[:80]}" for c in run.result.related])
     if not run.result.claims and not run.result.eligibility and not run.result.pending_question:
         run.result.answer_text = NOT_IN_SOURCES
     run.trace("final", kept=len(run.result.claims), rounds=run.result.rounds)

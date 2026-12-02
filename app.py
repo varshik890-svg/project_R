@@ -20,7 +20,7 @@ RECORDS = loader.load_records()
 BLOCKS = loader.load_blocks()
 INDEX = build_index(RECORDS)  # read-only, shared; all user state lives in gr.State
 BY_ID = {r.id: r for r in RECORDS}
-BADGE = {"official": "🟢 Official source", "mirror": "🔵 Mirror", "live": "🟠 Live, unreviewed", "validity_not_stated": "⚪ Validity not stated", "superseded": "⛔ Superseded"}
+BADGE = {"official": "🟢 Official source", "mirror": "🔵 Mirror", "live": "🟠 Live, unreviewed", "validity_not_stated": "⚪ Validity not stated", "superseded": "⛔ Superseded (not current)", "expired": "⌛ Expired (not current)"}
 ICON = {"pass": "✅", "fail": "❌", "unknown": "❔"}
 EDITABLE = ["district", "block", "activity", "sector", "turnover_inr", "investment_inr", "employees", "entity_type",
             "founder_category", "years_operating", "is_new_unit", "udyam_registered", "gst_registered"]
@@ -95,12 +95,19 @@ def render_answer(r) -> str:
     for c in r.claims:
         live = f" · fetched {esc(c.fetched_at)}" if c.badge == "live" else ""
         out.append(f"> “{esc(c.quote)}”\n\n{esc(c.text)}  \n<small>{BADGE.get(c.badge, '')} · {esc(c.source_url)}{live}</small>")
+    if r.answer_text:
+        out.append(f"**{esc(r.answer_text)}**")
+    if r.related:
+        out.append("**Related, but doesn't answer your question:**")
+        for c in r.related:
+            out.append(f"> “{esc(c.quote)}”
+
+<small>{BADGE.get(c.badge, '')} · {esc(c.source_url)}</small>")
     for u in r.profile_updates:
         out.append(f"🧾 Profile update **{u.field} = {esc(u.value)}** → *{u.action}* (from: “{esc(u.evidence_span)}”)")
     if r.eligibility:
         out.append("### Rule engine result (deterministic, not the LLM)\n" + render_match(r.eligibility))
-    if r.answer_text:
-        out.append(f"**{esc(r.answer_text)}**")
+
     return "\n\n".join(out)
 
 

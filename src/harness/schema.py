@@ -16,7 +16,7 @@ FounderCategory = Literal["women", "sc", "st", "obc", "minority", "ex_servicemen
 EnterpriseSize = Literal["micro", "small", "medium", "large"]
 BlockCategory = Literal["A", "B", "C", "D"]
 BenefitType = Literal["subsidy", "loan", "guarantee", "interest_subvention", "exemption", "reimbursement", "registration", "other"]
-Badge = Literal["official", "mirror", "live", "validity_not_stated", "superseded"]
+Badge = Literal["official", "mirror", "live", "validity_not_stated", "superseded", "expired"]
 Bucket = Literal["eligible", "near_miss", "possibly", "not_eligible", "expired"]
 
 PROFILE_FIELDS = (
@@ -228,13 +228,14 @@ class ProfileUpdate(_M):
 
 class TraceEvent(_M):
     round: int
-    kind: Literal["plan", "tool_call", "tool_result", "draft", "verify", "final", "refusal", "error"]
+    kind: Literal["plan", "tool_call", "tool_result", "draft", "verify", "relevance", "final", "refusal", "error"]
     name: Optional[str] = None
     detail: dict[str, Any] = Field(default_factory=dict)
 
 
 class AskResult(_M):
     claims: list[Claim] = []
+    related: list[Claim] = []  # verified, but doesn't answer the question (or from expired/superseded records)
     answer_text: str = ""  # "Not in my sources" when no claim survives
     refused: bool = False
     reason: Optional[str] = None
