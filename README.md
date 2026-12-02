@@ -96,6 +96,6 @@ uv run python app.py        # http://127.0.0.1:7860
 ## Honest limits
 - The corpus is small (13 official sources, 25 records) and **not legal or tax advice**. Some schemes state periods that may have ended (Stand-Up India "upto 31.03.2025", PM-FME 2020-21 to 2024-25). We show those as "Also check", and you should confirm with the department.
 - Number binding (check 2) is lexical. A number moved to a neighbouring noun in the same clause can still pass.
-- **HEEP 2020 is shown as Expired.** The gazette says it is effective from 01-01-2021 for five years, and it was superseded by the **Make in Haryana Industrial Policy, 2026** (gazette, 26 May 2026). The 2026 PDF's incentive chapters have no machine-readable text layer (embedded fonts), so its incentives are **not modelled**. We say so instead of guessing.
+- **HEEP 2020 is shown as Expired.** The gazette says it is effective from 01-01-2021 for five years, and it was superseded by the **Make in Haryana Industrial Policy, 2026** (gazette, 26 May 2026). The 2026 policy PDF and its "Schemes and Operational Guidelines" PDF have no machine-readable text (embedded fonts without a Unicode map), so 2026 incentives are **not modelled**; the policy is shown as an Also-check. We say so instead of guessing.
 - PMEGP is sourced from the central portal (pmegp.msme.gov.in), which doesn't state the subsidy percentage, so we don't show one.
 - Free-tier Groq limits (8k tokens/minute) can push calls to the slower local model.
