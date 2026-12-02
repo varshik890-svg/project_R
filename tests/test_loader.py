@@ -67,5 +67,5 @@ def test_cli_check_exits_nonzero(capsys):
 
 def test_cli_module_runs():
     p = subprocess.run([sys.executable, "-m", "harness.loader", "--check", "--records", str(FIX / "records"),
-                        "--sources", str(SOURCES)], capture_output=True, text=True)
+                        "--sources", str(SOURCES), "--blocks", str(FIX / "none.yaml")], capture_output=True, text=True)
     assert p.returncode == 1 and "rejects=2" in p.stdout

@@ -57,6 +57,7 @@ class AgentSession:
     scratchpad: dict[str, Chunk] = field(default_factory=dict)
     quarantined: dict[str, list[str]] = field(default_factory=dict)
     llm_session: llm.Session = field(default_factory=llm.Session)
+    last_updates: list[ProfileUpdate] = field(default_factory=list)  # applied chat updates, for Undo
 
     @property
     def titles(self) -> dict[str, str]:
@@ -127,6 +128,8 @@ class _Run:
         upd = ProfileUpdate(field=field, value=value, evidence_span=evidence_span, source="chat")
         self.s.profile, upd = profile_store.merge(self.s.profile, upd, message=self.question)
         self.result.profile_updates.append(upd)
+        if upd.action == "applied":
+            self.s.last_updates.append(upd)
         return json.dumps({"field": field, "action": upd.action})
 
     def ask_user(self, question: str) -> str:
