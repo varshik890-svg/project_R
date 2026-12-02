@@ -6,6 +6,9 @@
 
 **Blocked by:** 10, 11, 12
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] every brief README item present
+- [x] every brief README item present
+
+## Deferred
+- Demo video link: pending from the owner (README shows _pending_).

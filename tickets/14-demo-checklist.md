@@ -6,6 +6,10 @@
 
 **Blocked by:** 12
 
-**Status:** ready-for-agent
+**Status:** done (checklist); demo cache deferred
 
-- [ ] checklist all green
+- [x] checklist: repo public, RTY-BRIEF.md unchanged, live link 200 logged-out
+
+## Deferred
+- DEMO_CACHE=record for the hero: not recorded (the live demo uses Groq directly).
+- "Do I need GST registration?" on the live site asks for turnover instead of quoting the threshold rule.
