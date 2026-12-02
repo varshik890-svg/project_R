@@ -99,7 +99,7 @@ class Session:
 def _config(provider: str) -> tuple[str, str, str]:
     if provider == "groq":
         return ("https://api.groq.com/openai/v1", os.getenv("GROQ_API_KEY", ""),
-                os.getenv("GROQ_MODEL") or "qwen/qwen3.8-27b")
+                os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b")
     return (os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434/v1", "ollama",
             os.getenv("OLLAMA_MODEL") or "gemma4:e4b")
 
@@ -111,7 +111,10 @@ def available_providers() -> list[str]:
 def _call(provider: str, messages: list[dict], tools: list[dict] | None) -> LLMResponse:
     base, key, model = _config(provider)
     client = OpenAI(base_url=base, api_key=key, timeout=TIMEOUT_S, max_retries=0)
-    kw: dict[str, Any] = {"model": model, "messages": messages}
+    # Groq's free tier counts max_tokens against an 8k tokens/minute budget: keep the reservation small
+    kw: dict[str, Any] = {"model": model, "messages": messages, "max_tokens": int(os.getenv("MAX_TOKENS", "1200"))}
+    if provider == "groq" and os.getenv("GROQ_REASONING", "low"):
+        kw["reasoning_effort"] = os.getenv("GROQ_REASONING", "low")
     if tools:
         kw["tools"] = tools
     if provider == "ollama":
@@ -182,7 +185,13 @@ def _complete(messages: list[dict], tools: list[dict] | None, pin_provider: str 
         model = _config(p)[2]
         t0 = time.perf_counter()
         try:
-            resp = _call(p, messages, tools)
+            try:
+                resp = _call(p, messages, tools)
+            except Exception as e:  # free-tier 429s clear in seconds: one short wait beats a weaker fallback model
+                if type(e).__name__ != "RateLimitError":
+                    raise
+                time.sleep(float(os.getenv("RATE_LIMIT_WAIT", "4")))
+                resp = _call(p, messages, tools)
         except Exception as e:  # network, timeout, API error: try the next provider
             log("llm_call", provider=p, model=model, ok=False, error=type(e).__name__,
                 latency_ms=round((time.perf_counter() - t0) * 1000))

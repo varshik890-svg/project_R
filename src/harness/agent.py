@@ -25,8 +25,8 @@ SYSTEM = """You are a research agent for Haryana (India) business schemes and re
 - If the user states a fact about their business (turnover, employees, district, block, activity...), call update_profile with the user's exact words as evidence_span. Never infer gender, caste, religion or age from names.
 - If you need a fact only the user knows, call ask_user.
 - Refuse to help evade tax or law, or to treat people differently by gender, caste, religion, race, region, age or disability.
-- Finish with ONLY this JSON: {"claims":[{"text":"...","chunk_id":"...","quote":"..."}]}
-  quote = copied verbatim from that chunk's text. text = restates only what the quote says: same numbers, same words like not/only/unless/except, same categories, no widening. If nothing in the tool results answers the question, return {"claims":[]}."""
+- Finish by calling submit_claims (or, if you cannot call tools, reply with ONLY the JSON {"claims":[{"text":"...","chunk_id":"...","quote":"..."}]}).
+  quote = copied verbatim from that chunk's text. text = restates only what the quote says: same numbers, same words like not/only/unless/except, same categories, no widening. Answer the user's actual question; prefer the chunk that states it directly. If nothing in the tool results answers the question, submit an empty list."""
 
 
 def _fn(name, desc, props, required):
@@ -43,6 +43,9 @@ TOOLS = [
     _fn("update_profile", "Record a business fact the user just stated. evidence_span must be the user's exact words.",
         {"field": _S, "value": {"type": ["string", "number", "boolean", "array"]}, "evidence_span": _S}, ["field", "value", "evidence_span"]),
     _fn("ask_user", "Ask the user one short question for a fact only they know.", {"question": _S}, ["question"]),
+    _fn("submit_claims", "Final answer: the claims, each with chunk_id and a verbatim quote from that chunk. Code verifies them.",
+        {"claims": {"type": "array", "items": {"type": "object", "properties": {"text": _S, "chunk_id": _S, "quote": _S},
+                                               "required": ["text", "chunk_id", "quote"]}}}, ["claims"]),
 ]
 TOOL_NAMES = {t["function"]["name"] for t in TOOLS}
 
@@ -78,7 +81,7 @@ class _Run:
 
     # ---- tools ----
     def search_corpus(self, query: str) -> str:
-        hits = self.s.index.search(query, k=6)
+        hits = self.s.index.search(query, k=4)
         for c, _ in hits:
             self.s.scratchpad[c.chunk_id] = c
         return chunk_payload([c for c, _ in hits]) if hits else json.dumps({"result": "no matching chunks"})
@@ -174,6 +177,12 @@ def ask(s: AgentSession, question: str) -> AskResult:
         draft = None
         for _ in range(MAX_STEPS_PER_ROUND):
             resp = llm.chat(messages, tools=TOOLS, session=s.llm_session)
+            final = next((tc for tc in resp.tool_calls if tc.name == "submit_claims"), None)
+            if final is not None:
+                draft = _parse_claims(json.dumps(final.arguments))
+                run.trace("draft", "submit_claims", n=len(draft or []))
+                messages.append({"role": "assistant", "content": json.dumps(final.arguments)})
+                break
             if not resp.tool_calls:
                 draft = _parse_claims(resp.content)
                 messages.append({"role": "assistant", "content": resp.content or ""})

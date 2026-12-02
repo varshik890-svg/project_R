@@ -67,6 +67,6 @@ def build_index(records: list[Record], sources_dir: str = "sources") -> Index:
     return Index(chunks)
 
 
-def chunk_payload(chunks: list[Chunk], max_chars: int = 900) -> str:
+def chunk_payload(chunks: list[Chunk], max_chars: int = 700) -> str:
     """What a tool returns to the model: ids + text, nothing else it could misuse."""
     return json.dumps([{"chunk_id": c.chunk_id, "source_url": c.source_url, "tier": c.tier, "text": c.text[:max_chars]} for c in chunks], ensure_ascii=False)
