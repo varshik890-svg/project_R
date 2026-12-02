@@ -57,7 +57,7 @@ A dropped claim and its reason go back to the agent for another round. [`render_
 
 ### Guardrails
 - **Verification + render check** (above). Unverifiable means not shown.
-- **Rules decide eligibility.** Records were extracted from official PDFs and the loader (`python -m harness.loader --check`) rejected any quote or sentence that failed checks 1–5. Result: 24 records + 140 blocks, 0 rejects.
+- **Rules decide eligibility.** Records were extracted from official PDFs and the loader (`python -m harness.loader --check`) rejected any quote or sentence that failed checks 1–5. Result: 25 records + 140 blocks, 0 rejects.
 - **`scrub()` inside every LLM call and log:** PAN, GSTIN, Aadhaar, phone, email and Udyam numbers never reach a provider or a log.
 - **Allowlist + quarantine** for every fetched page. A planted "ignore previous instructions" page has no effect (tested).
 - **Guard** ([`guard.py`](src/harness/guard.py)) refuses tax-evasion and scheme-misuse requests (and offers lawful options) and discriminatory requests, before any tool runs.
@@ -83,7 +83,7 @@ git clone https://github.com/varshik890-svg/project_R && cd project_R
 cp .env.example .env        # add GROQ_API_KEY (free, ZDR), or leave it empty and run Ollama locally (gemma4:e4b)
 uv run python app.py        # http://127.0.0.1:7860
 ```
-- Tests: `uv run pytest` (147 tests, no network)
+- Tests: `uv run pytest` (149 tests, no network)
 - Corpus gate: `uv run python -m harness.loader --check`
 - Bias gate: `uv run python -m harness.bias` · Ablation: `uv run python -m harness.evals`
 
@@ -91,10 +91,11 @@ uv run python app.py        # http://127.0.0.1:7860
 - **Models:** Groq API (`openai/gpt-oss-120b`, Zero Data Retention) with a local **Ollama** fallback (`gemma4:e4b`).
 - **Libraries:** Gradio, pydantic, httpx, trafilatura, pypdf, rank-bm25, openai (SDK, OpenAI-compatible), python-dotenv, PyYAML, pytest.
 - **Build tools:** Claude Code (Claude Opus 5.5) as the coding agent; the [ponytail](https://github.com/DietrichGebert/ponytail) working rules ([docs/ponytail-AGENTS.md](docs/ponytail-AGENTS.md)); Matt Pocock's to-tickets / implement / tdd skills ([tickets/](tickets/)); [graphify](https://github.com/Graphify-Labs/graphify) for the code knowledge graph ([docs/graph/](docs/graph/)).
-- **Data:** official public pages and PDFs only, captured today: Udyam Registration portal, GST Council flyers, Income Tax ITR-4 help, Department of Financial Services (Stand-Up India), PM-FME guidelines (MoFPI), PMEGP, and the Haryana Enterprises & Employment Policy 2020 (Haryana Govt. Gazette, 29 Dec 2020), including the 140-block categorisation.
+- **Data:** official public pages and PDFs only, captured today: PMEGP portal (pmegp.msme.gov.in), Make in Haryana Industrial Policy 2026 notification, Udyam Registration portal, GST Council flyers, Income Tax ITR-4 help, Department of Financial Services (Stand-Up India), PM-FME guidelines (MoFPI), PMEGP, and the Haryana Enterprises & Employment Policy 2020 (Haryana Govt. Gazette, 29 Dec 2020), including the 140-block categorisation.
 
 ## Honest limits
-- The corpus is small (12 official sources, 24 records) and **not legal or tax advice**. Some schemes state periods that may have ended (Stand-Up India "upto 31.03.2025", PM-FME 2020-21 to 2024-25). We show those as "Also check", and you should confirm with the department.
+- The corpus is small (13 official sources, 25 records) and **not legal or tax advice**. Some schemes state periods that may have ended (Stand-Up India "upto 31.03.2025", PM-FME 2020-21 to 2024-25). We show those as "Also check", and you should confirm with the department.
 - Number binding (check 2) is lexical. A number moved to a neighbouring noun in the same clause can still pass.
-- HEEP's women and rural incentives are policy statements; their exact amounts are set in separate guidelines that we did not capture, so the agent says "Not in my sources" when asked for them.
+- **HEEP 2020 is shown as Expired.** The gazette says it is effective from 01-01-2021 for five years, and it was superseded by the **Make in Haryana Industrial Policy, 2026** (gazette, 26 May 2026). The 2026 PDF's incentive chapters have no machine-readable text layer (embedded fonts), so its incentives are **not modelled**. We say so instead of guessing.
+- PMEGP is sourced from the central portal (pmegp.msme.gov.in), which doesn't state the subsidy percentage, so we don't show one.
 - Free-tier Groq limits (8k tokens/minute) can push calls to the slower local model.

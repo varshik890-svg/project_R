@@ -10,6 +10,11 @@ sources:
   sha256_text: fefdc0f0d09518d3923b1c7fe2ff0d697b287c7682e395a58131fbbe76731af1
   fetched_on: '2026-12-02'
   tier: official
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/Make%20in%20Haryana%20Industrial%20Policy,%202026.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-make-20in-20haryana-20industrial.txt
+  sha256_text: a03b3fa2b680d43ab2080bbb16ed561a917bc7be102dd08136d5bfe36d456f78
+  fetched_on: '2026-12-02'
+  tier: official
 id: heep-interest-subsidy
 title: 'HEEP 2020: Interest subsidy for Micro & Small units'
 kind: scheme
@@ -37,6 +42,11 @@ tags:
 - credit
 - haryana
 unmodelled_conditions:
+- text: In supersession of the Haryana Enterprises & Employment Policy-2020, the Governor
+    of Haryana is pleased to notify the ‘Make in Haryana Industrial Policy, 2026’.
+  quote: In supersession of the Haryana Enterprises & Employment Policy-2020, the
+    Governor of Haryana is pleased to notify the ‘Make in Haryana Industrial Policy,
+    2026’.
 - text: The Haryana Enterprises & Employment Policy-2020 will be effective from 01st
     January, 2021 for a period of five years.
   quote: is pleased to notify the ‘Haryana Enterprises & Employment Policy-2020’ attached

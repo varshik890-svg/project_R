@@ -9,7 +9,7 @@ def src(file):
 UD="udyamregistration-gov-in.txt"; SU="financialservices-gov-in-node-3468.txt"; PG="pmegp-msme-gov-in.txt"; PT="pmegp-msme-gov-in-home-termsandconditions.txt"
 GR="www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-registration-unde.txt"; GC="www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-composition-levy.txt"
 IT="www-incometax-gov-in-iec-foportal-help-all-topics-e-filing-services-itr-4.txt"; PF="pmfme-mofpi-gov-in-pmfme-newsletters-docs-schemeguidelines-pdf.txt"
-HE="haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt"
+HE="haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt"; MIH="haryanaindustries-gov-in-themes-backend-uploads-make-20in-20haryana-20industrial.txt"
 base = lambda **k: {"level": "central", "checked_on": "2026-12-02", "valid_to": "unknown", **k}
 recs = []
 for size, inv, tov, q in [("micro", 25000000, 100000000, "A micro enterprise, where the investment does not exceed 2.5 crore rupees and turnover does not exceed 10 crore rupees."),
@@ -71,7 +71,7 @@ recs.append(base(id="income-tax-44ad", title="Presumptive taxation under section
     unmodelled_conditions=[{"text": "A person adopting the presumptive taxation scheme can declare income at a prescribed rate.", "quote": "A person adopting the presumptive taxation scheme can declare income at a prescribed rate."}],
     tags=["income_tax", "tax"], sources=src(IT)))
 HEEP_VALID = "is pleased to notify the ‘Haryana Enterprises & Employment Policy-2020’ attached as Annexure-‘A’, which will be effective from 01st January, 2021 for a period of five years."
-H = lambda **k: base(**{"level": "haryana", "valid_from": "2021-01-01", "valid_to": "2025-12-31", "authority": "Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt. Gazette 29 Dec 2020)", "sources": src(HE), **k})
+H = lambda **k: base(**{"level": "haryana", "valid_from": "2021-01-01", "valid_to": "2025-12-31", "authority": "Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt. Gazette 29 Dec 2020)", "sources": src(HE) + src(MIH), **k})
 RURAL = "In order to boost rural industries, a specific scheme i.e. Haryana Gramin Udyogik Vikas Yojna shall be introduced for micro enterprises in rural areas with the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @ 7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR 8000 per KVA up to 50% of cost of DG set."
 CFC = "14.7. Collateral Free Credit Facilitation : The State Government shall reimburse 100% guarantee fee, which will provide a window of opportunity to Micro and Small Enterprises for availing collateral free loan from lending institutions/ banks."
 WOM = "Further, women micro and start-up entrepreneurs shall be eligible for enhanced incentives such as capital subsidy and interest subsidy."
@@ -110,8 +110,16 @@ recs += [G("glossary-udyam", "Udyam", UD, "An enterprise for the purpose of this
          G("glossary-margin-money-subsidy", "Margin money subsidy", PT, "Margin Money subsidy remains locked for 3 years and may be refunded under specified conditions."),
          G("glossary-registration-free", "Udyam registration fee", UD, "Registration Process is totally free."),
          G("glossary-interest-subsidy", "Interest subsidy", HE, "Therefore, interest subsidy shall be provisioned @ 5% - 8% on term loan for 5-7 years.", "haryana")]
+SUPERSEDED = "In supersession of the Haryana Enterprises & Employment Policy-2020, the Governor of Haryana is pleased to notify the ‘Make in Haryana Industrial Policy, 2026’."
+MIH_VALID = "This policy will be valid for a period of 05 years from the date of notification of this policy or the date of any new policy/amendment introduced by the Government of Haryana, whichever is earlier."
+recs.append(base(id="make-in-haryana-2026", title="Make in Haryana Industrial Policy, 2026 (successor to HEEP 2020)", kind="regulation", level="haryana",
+    authority="Industries & Commerce Department, Haryana (Haryana Govt. Gazette, 26 May 2026)", valid_from="2026-05-26",
+    summary_plain=SUPERSEDED, quote=SUPERSEDED,
+    unmodelled_conditions=[{"text": MIH_VALID, "quote": MIH_VALID}],
+    tags=["haryana", "policy"], sources=src(MIH)))
 for r in recs:
     if r["id"].startswith("heep-"):
+        r.setdefault("unmodelled_conditions", []).append({"text": SUPERSEDED, "quote": SUPERSEDED})
         r.setdefault("unmodelled_conditions", []).append({"text": "The Haryana Enterprises & Employment Policy-2020 will be effective from 01st January, 2021 for a period of five years.", "quote": HEEP_VALID})
 for r in recs:
     (R/f"{r['id']}.yaml").write_text(yaml.safe_dump(r, sort_keys=False, allow_unicode=True), encoding="utf-8")

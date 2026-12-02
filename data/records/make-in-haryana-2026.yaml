@@ -1,0 +1,30 @@
+level: haryana
+checked_on: '2026-12-02'
+valid_to: unknown
+id: make-in-haryana-2026
+title: Make in Haryana Industrial Policy, 2026 (successor to HEEP 2020)
+kind: regulation
+authority: Industries & Commerce Department, Haryana (Haryana Govt. Gazette, 26 May
+  2026)
+valid_from: '2026-05-26'
+summary_plain: In supersession of the Haryana Enterprises & Employment Policy-2020,
+  the Governor of Haryana is pleased to notify the ‘Make in Haryana Industrial Policy,
+  2026’.
+quote: In supersession of the Haryana Enterprises & Employment Policy-2020, the Governor
+  of Haryana is pleased to notify the ‘Make in Haryana Industrial Policy, 2026’.
+unmodelled_conditions:
+- text: This policy will be valid for a period of 05 years from the date of notification
+    of this policy or the date of any new policy/amendment introduced by the Government
+    of Haryana, whichever is earlier.
+  quote: This policy will be valid for a period of 05 years from the date of notification
+    of this policy or the date of any new policy/amendment introduced by the Government
+    of Haryana, whichever is earlier.
+tags:
+- haryana
+- policy
+sources:
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/Make%20in%20Haryana%20Industrial%20Policy,%202026.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-make-20in-20haryana-20industrial.txt
+  sha256_text: a03b3fa2b680d43ab2080bbb16ed561a917bc7be102dd08136d5bfe36d456f78
+  fetched_on: '2026-12-02'
+  tier: official
