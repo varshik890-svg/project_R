@@ -1,0 +1,16 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-registration-free
+title: 'Glossary: Udyam registration fee'
+kind: glossary
+term: Udyam registration fee
+quote: Registration Process is totally free.
+summary_plain: Registration Process is totally free.
+authority: glossary
+sources:
+- url: https://udyamregistration.gov.in/
+  file: udyamregistration-gov-in.txt
+  sha256_text: 20edac94f2d1fe7983d8866fbb202f052c00b491b22db111345dd3d182864a11
+  fetched_on: '2026-12-02'
+  tier: official

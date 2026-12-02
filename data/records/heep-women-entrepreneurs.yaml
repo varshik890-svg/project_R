@@ -1,0 +1,37 @@
+level: haryana
+checked_on: '2026-12-02'
+valid_to: unknown
+authority: Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt.
+  Gazette 29 Dec 2020)
+sources:
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt
+  sha256_text: fefdc0f0d09518d3923b1c7fe2ff0d697b287c7682e395a58131fbbe76731af1
+  fetched_on: '2026-12-02'
+  tier: official
+id: heep-women-entrepreneurs
+title: 'HEEP 2020: Enhanced incentives for women micro entrepreneurs'
+kind: scheme
+summary_plain: Women micro and start-up entrepreneurs shall be eligible for enhanced
+  incentives such as capital subsidy and interest subsidy.
+benefit:
+  type: subsidy
+  text: Women micro and start-up entrepreneurs shall be eligible for enhanced incentives
+    such as capital subsidy and interest subsidy.
+  quote: Further, women micro and start-up entrepreneurs shall be eligible for enhanced
+    incentives such as capital subsidy and interest subsidy.
+conditions:
+- field: founder_category
+  op: in
+  value:
+  - women
+  quote: Further, women micro and start-up entrepreneurs shall be eligible for enhanced
+    incentives such as capital subsidy and interest subsidy.
+- field: enterprise_size
+  op: eq
+  value: micro
+  quote: Further, women micro and start-up entrepreneurs shall be eligible for enhanced
+    incentives such as capital subsidy and interest subsidy.
+tags:
+- women
+- haryana

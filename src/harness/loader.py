@@ -77,7 +77,9 @@ def check_record(record: Record, sources_dir="sources", allowlist_path="data/all
     errors: list[str] = []
     r, b = record, record.benefit
     quotes: list[tuple[str, str]] = []  # (label, quote)
-    prose: list[tuple[str, str, str | None]] = [("summary_plain", r.summary_plain, None)]  # (label, text, own quote)
+    prose: list[tuple[str, str, str | None]] = [("summary_plain", r.summary_plain, r.quote)]  # (label, text, own quote)
+    if r.quote:
+        quotes.append(("quote", r.quote))
     if b:
         quotes.append(("benefit.quote", b.quote))
         prose.append(("benefit.text", b.text, b.quote))
@@ -125,6 +127,7 @@ def check_blocks(blocks: list[Block], records: list[Record], sources_dir="source
     errors = []
     for b in blocks:
         f = url_file.get(b.source)
+        f = Path(f).name if f else f  # index.json stores 'sources/<file>'
         if not f or not (Path(sources_dir) / f).is_file():
             errors.append(f"block {b.district}/{b.block}: no source file for {b.source}")
             continue

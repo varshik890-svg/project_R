@@ -1,0 +1,18 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-aggregate-turnover
+title: 'Glossary: Aggregate turnover'
+kind: glossary
+term: Aggregate turnover
+quote: The aggregate turnover includes supplies made by him on behalf of his principals,
+  but excludes the value of job-worked goods if he is a job worker.
+summary_plain: The aggregate turnover includes supplies made by him on behalf of his
+  principals, but excludes the value of job-worked goods if he is a job worker.
+authority: glossary
+sources:
+- url: https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf
+  file: www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-registration-unde.txt
+  sha256_text: 3084722a3f44db859f7283ca78fce5608a01c6baf7fed82f16b75be309ed81ce
+  fetched_on: '2026-12-02'
+  tier: official

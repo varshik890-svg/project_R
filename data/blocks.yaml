@@ -1,0 +1,710 @@
+- district: Ambala
+  block: Ambala-I
+  category: A
+  quote: 1. Ambala 1. Ambala-I
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Faridabad
+  block: Faridabad
+  category: A
+  quote: 2. Faridabad 2. Faridabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Faridabad
+  block: Ballabgarh
+  category: A
+  quote: 3. Ballabgarh
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Faridabad
+  block: Tigaon
+  category: A
+  quote: 4. Tigaon
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Gurugram
+  block: Gurugram
+  category: A
+  quote: 3. Gurugram 5. Gurugram
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Bahadurgarh
+  category: A
+  quote: 4. Jhajjar 6. Bahadurgarh
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Panipat
+  category: A
+  quote: 5. Panipat 7. Panipat
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Bawal
+  category: A
+  quote: 6. Rewari 8. Bawal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Rai
+  category: A
+  quote: 7. Sonepat 9. Rai
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Sonepat
+  category: A
+  quote: 10. Sonepat
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Ganaur
+  category: A
+  quote: 11. Ganaur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Murthal
+  category: A
+  quote: 12. Murthal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Jagadhri
+  category: A
+  quote: 8. Yamuna Nagar 13. Jagadhri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Ambala
+  block: Ambala II
+  category: B
+  quote: 1. Ambala 1. Ambala II
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Gurugram
+  block: Pataudi
+  category: B
+  quote: 2. Gurugram 2. Pataudi
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Gurugram
+  block: Sohna
+  category: B
+  quote: 3. Sohna
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Gurugram
+  block: Farukh Nagar
+  category: B
+  quote: 4. Farukh Nagar
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Hissar-I
+  category: B
+  quote: 3. Hissar 5. Hissar-I
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Jhajjar
+  category: B
+  quote: 4. Jhajjar 6. Jhajjar
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Karnal
+  category: B
+  quote: 5. Karnal 7. Karnal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Gharaunda
+  category: B
+  quote: 8. Gharaunda
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Nilokheri
+  category: B
+  quote: 9. Nilokheri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurushetra
+  block: Pipli
+  category: B
+  quote: 6. Kurushetra 10. Pipli
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Prithla
+  category: B
+  quote: 7. Palwal 11. Prithla
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Palwal
+  category: B
+  quote: 12. Palwal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panchkula
+  block: Pinjore
+  category: B
+  quote: 8. Panchkula 13. Pinjore
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Bapauli
+  category: B
+  quote: 9. Panipat 14. Bapauli
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Samalkha
+  category: B
+  quote: 15. Samalkha
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Madlauda& HSIIDC, Indl. Estate Near Refinery Panipat
+  category: B
+  quote: '16. Madlauda& HSIIDC, Indl.
+
+    Estate Near Refinery
+
+    Panipat'
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Rewari
+  category: B
+  quote: 10. Rewari 17. Rewari
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rohtak
+  block: Rohtak and IMT, Rohtak
+  category: B
+  quote: 11. Rohtak 18. Rohtak and IMT, Rohtak
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rohtak
+  block: Sampla
+  category: B
+  quote: 19. Sampla
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Kharkhoda
+  category: B
+  quote: 12. Sonepat 20. Kharkhoda
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Ambala
+  block: Barara
+  category: C
+  quote: 1. Ambala 1. Barara
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Ambala
+  block: Naraingarh
+  category: C
+  quote: 2. Naraingarh
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Ambala
+  block: Saha
+  category: C
+  quote: 3. Saha
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Ambala
+  block: Shehzadpur
+  category: C
+  quote: 4. Shehzadpur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Bhiwani
+  category: C
+  quote: 2. Bhiwani 5. Bhiwani
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehabad
+  block: Fatehabad
+  category: C
+  quote: 3. Fatehabad 6. Fatehabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Hansi-I
+  category: C
+  quote: 4. Hissar 7. Hansi-I
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Hissar-II
+  category: C
+  quote: 8. Hissar-II
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Beri
+  category: C
+  quote: 5. Jhajjar 9. Beri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Badli
+  category: C
+  quote: 10. Badli
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Matenhail
+  category: C
+  quote: 11. Matenhail
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Jind
+  category: C
+  quote: 6. Jind 12. Jind
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Kaithal
+  category: C
+  quote: 7. Kaithal 13. Kaithal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Guhla at Cheeka
+  category: C
+  quote: 14. Guhla at Cheeka
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Pundri
+  category: C
+  quote: 15. Pundri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Dhand
+  category: C
+  quote: 16. Dhand
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Indri
+  category: C
+  quote: 8. Karnal 17. Indri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Nissing at Chirao
+  category: C
+  quote: 18. Nissing at Chirao
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Kunjpura
+  category: C
+  quote: 19. Kunjpura
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Thanesar
+  category: C
+  quote: 9. Kurukshetra 20. Thanesar
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Pehowa
+  category: C
+  quote: 21. Pehowa
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Ladwa
+  category: C
+  quote: 22. Ladwa
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Shahabad
+  category: C
+  quote: 23. Shahabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Ismailabad
+  category: C
+  quote: 24. Ismailabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Narnaul
+  category: C
+  quote: 10. Mahendergarh 25. Narnaul
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Nuh & IMT Sohna
+  category: C
+  quote: 11. Mewat 26. Nuh & IMT Sohna
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Taoru
+  category: C
+  quote: 27. Taoru
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Hodel
+  category: C
+  quote: 12. Palwal 28. Hodel
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panchkula
+  block: Barwala
+  category: C
+  quote: 13. Panchkula 29. Barwala
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Israna
+  category: C
+  quote: 14. Panipat 30. Israna
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panipat
+  block: Sanauli Khurd
+  category: C
+  quote: 31. Sanauli Khurd
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Khol at Rewari
+  category: C
+  quote: 15. Rewari 32. Khol at Rewari
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rohtak
+  block: Meham
+  category: C
+  quote: 16. Rohtak 33. Meham
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rohtak
+  block: Lakhan Majra
+  category: C
+  quote: 34. Lakhan Majra
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Sirsa
+  category: C
+  quote: 17. Sirsa 35. Sirsa
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Gohana
+  category: C
+  quote: 18. Sonepat 36. Gohana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Mundlana
+  category: C
+  quote: 37. Mundlana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Bilaspur
+  category: C
+  quote: 19. Yamuna Nagar 38. Bilaspur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Chhachhrauli
+  category: C
+  quote: 39. Chhachhrauli
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Radaur
+  category: C
+  quote: 40. Radaur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Khizrabad
+  category: C
+  quote: 41. Khizrabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Loharu
+  category: D
+  quote: 1. Bhiwani 1. Loharu
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Tosham
+  category: D
+  quote: 2. Tosham
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Bawani-Khera
+  category: D
+  quote: 3. Bawani-Khera
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Kairu
+  category: D
+  quote: 4. Kairu
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Siwani
+  category: D
+  quote: 5. Siwani
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Bhiwani
+  block: Bahal
+  category: D
+  quote: 6. Bahal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Charki Dadri
+  block: Charki Dadri
+  category: D
+  quote: 2. Charki Dadri 7. Charki Dadri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Charki Dadri
+  block: Badhra
+  category: D
+  quote: 8. Badhra
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Charki Dadri
+  block: Bond Kalan
+  category: D
+  quote: 9. Bond Kalan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Charki Dadri
+  block: Jhojhu Kalan
+  category: D
+  quote: 10. Jhojhu Kalan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Tohana
+  category: D
+  quote: 3. Fatehbad 11. Tohana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Ratia
+  category: D
+  quote: 12. Ratia
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Jakhal
+  category: D
+  quote: 13. Jakhal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Bhattu Kalan
+  category: D
+  quote: 14. Bhattu Kalan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Bhuna
+  category: D
+  quote: 15. Bhuna
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Fatehbad
+  block: Nagpur
+  category: D
+  quote: 16. Nagpur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Narnaund
+  category: D
+  quote: 4. Hissar 17. Narnaund
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Adampur
+  category: D
+  quote: 18. Adampur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Uklana
+  category: D
+  quote: 19. Uklana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Agroha
+  category: D
+  quote: 20. Agroha
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Barwala
+  category: D
+  quote: 21. Barwala
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Hissar
+  block: Hansi-II
+  category: D
+  quote: 22. Hansi-II
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jhajjar
+  block: Sahalwas
+  category: D
+  quote: 5. Jhajjar 23. Sahalwas
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Narwana
+  category: D
+  quote: 6. Jind 24. Narwana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Julana
+  category: D
+  quote: 25. Julana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Safidon
+  category: D
+  quote: 26. Safidon
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: PilluKhera
+  category: D
+  quote: 27. PilluKhera
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Uchana
+  category: D
+  quote: 28. Uchana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Alewa
+  category: D
+  quote: 29. Alewa
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Jind
+  block: Ujhana
+  category: D
+  quote: 30. Ujhana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Kalayat
+  category: D
+  quote: 7. Kaithal 31. Kalayat
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Rajound
+  category: D
+  quote: 32. Rajound
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kaithal
+  block: Siwan
+  category: D
+  quote: 33. Siwan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Munak
+  category: D
+  quote: 8. Karnal 34. Munak
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Karnal
+  block: Assandh
+  category: D
+  quote: 35. Assandh
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Kurukshetra
+  block: Babain
+  category: D
+  quote: 9. Kurukshetra 36. Babain
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Ateli Nangal
+  category: D
+  quote: 10. Mahendergarh 37. Ateli Nangal
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Kanina
+  category: D
+  quote: 38. Kanina
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Mahendergarh
+  category: D
+  quote: 39. Mahendergarh
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Nangal Chaudhary
+  category: D
+  quote: '40. Nangal
+
+    Chaudhary'
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Sihma
+  category: D
+  quote: 41. Sihma
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Nizampur
+  category: D
+  quote: 42. Nizampur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mahendergarh
+  block: Satnali
+  category: D
+  quote: 43. Satnali
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Nagina
+  category: D
+  quote: 11. Mewat 44. Nagina
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Ferozepur Jhirka
+  category: D
+  quote: '45. Ferozepur
+
+    Jhirka'
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Punhana
+  category: D
+  quote: 46. Punhana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Pingwan
+  category: D
+  quote: 47. Pingwan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Mewat
+  block: Indri
+  category: D
+  quote: 48. Indri
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Hathin
+  category: D
+  quote: 12. Palwal  49. Hathin
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Badoli
+  category: D
+  quote: 50. Badoli
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Palwal
+  block: Hasanpur
+  category: D
+  quote: 51. Hasanpur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panchkula
+  block: Morni
+  category: D
+  quote: 13. Panchkula 52. Morni
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Panchkula
+  block: Raipur Rani
+  category: D
+  quote: 53. Raipur Rani
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Nahar
+  category: D
+  quote: 14. Rewari 54. Nahar
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Dahina
+  category: D
+  quote: 55. Dahina
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rewari
+  block: Jatusana
+  category: D
+  quote: 56. Jatusana
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Rohtak
+  block: Kalanaur
+  category: D
+  quote: 15. Rohtak 57. Kalanaur
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Dabwali
+  category: D
+  quote: 16. Sirsa 58. Dabwali
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Baragudha
+  category: D
+  quote: 59. Baragudha
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Rania
+  category: D
+  quote: 60. Rania
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Ellanabad
+  category: D
+  quote: 61. Ellanabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Odhan
+  category: D
+  quote: 62. Odhan
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sirsa
+  block: Nathusari Chopta
+  category: D
+  quote: '63. Nathusari
+
+    Chopta'
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Sonepat
+  block: Kathura
+  category: D
+  quote: 17. Sonepat 64. Kathura
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Mustafabad
+  category: D
+  quote: 18. Yamuna Nagar 65. Mustafabad
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+- district: Yamuna Nagar
+  block: Sadhaura
+  category: D
+  quote: 66. Sadhaura
+  source: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf

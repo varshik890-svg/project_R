@@ -1,0 +1,57 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: pm-fme
+title: PM Formalisation of Micro food processing Enterprises (PM-FME)
+kind: scheme
+authority: Ministry of Food Processing Industries
+summary_plain: Individual micro food processing units would be provided credit-linked
+  capital subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0
+  lakh per unit.
+benefit:
+  type: subsidy
+  text: Individual micro food processing units would be provided credit-linked capital
+    subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0 lakh
+    per unit.
+  max_inr: 1000000
+  quote: 4.1 Individual micro food processing units would be provided credit-linked
+    capital subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0
+    lakh per unit.
+conditions:
+- field: sector
+  op: eq
+  value: food_processing
+  quote: Existing micro food processing units in operations;
+- field: is_new_unit
+  op: 'false'
+  quote: Existing micro food processing units in operations;
+- field: employees
+  op: lt
+  value: 10
+  quote: The enterprise should be unincorporated and should employ less than 10 workers;
+- field: entity_type
+  op: in
+  value:
+  - proprietorship
+  - partnership
+  quote: Ownership status of enterprise could be proprietary / partnership firm;
+unmodelled_conditions:
+- text: Beneficiary contribution should be minimum of 10% of the project cost with
+    balance being loan from Bank.
+  quote: Beneficiary contribution should be minimum of 10% of the project cost with
+    balance being loan from Bank.
+- text: The scheme envisages an outlay of Rs. 10,000 crore over a period of five years
+    from 2020-21 to 2024-25.
+  quote: The scheme envisages an outlay of Rs. 10,000 crore over a period of five
+    years from 2020-21 to 2024-25.
+apply_url: https://pmfme.mofpi.gov.in/
+tags:
+- food_processing
+- subsidy
+- credit
+sources:
+- url: https://pmfme.mofpi.gov.in/pmfme/newsletters/docs/SchemeGuidelines.pdf
+  file: pmfme-mofpi-gov-in-pmfme-newsletters-docs-schemeguidelines-pdf.txt
+  sha256_text: 61058a868113e02270c54bc3fbfc897bd84deb37821ca6eeafdc9e2c6fa295e7
+  fetched_on: '2026-12-02'
+  tier: official

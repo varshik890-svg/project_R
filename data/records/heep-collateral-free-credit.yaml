@@ -1,0 +1,39 @@
+level: haryana
+checked_on: '2026-12-02'
+valid_to: unknown
+authority: Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt.
+  Gazette 29 Dec 2020)
+sources:
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt
+  sha256_text: fefdc0f0d09518d3923b1c7fe2ff0d697b287c7682e395a58131fbbe76731af1
+  fetched_on: '2026-12-02'
+  tier: official
+id: heep-collateral-free-credit
+title: 'HEEP 2020: Collateral free credit facilitation (guarantee fee reimbursement)'
+kind: scheme
+summary_plain: The State Government shall reimburse 100% guarantee fee for Micro and
+  Small Enterprises availing collateral free loan from lending institutions/ banks.
+benefit:
+  type: reimbursement
+  text: The State Government shall reimburse 100% guarantee fee.
+  quote: '14.7. Collateral Free Credit Facilitation : The State Government shall reimburse
+    100% guarantee fee, which will provide a window of opportunity to Micro and Small
+    Enterprises for availing collateral free loan from lending institutions/ banks.'
+conditions:
+- field: enterprise_size
+  op: in
+  value:
+  - micro
+  - small
+  quote: '14.7. Collateral Free Credit Facilitation : The State Government shall reimburse
+    100% guarantee fee, which will provide a window of opportunity to Micro and Small
+    Enterprises for availing collateral free loan from lending institutions/ banks.'
+- field: needs_credit
+  op: 'true'
+  quote: '14.7. Collateral Free Credit Facilitation : The State Government shall reimburse
+    100% guarantee fee, which will provide a window of opportunity to Micro and Small
+    Enterprises for availing collateral free loan from lending institutions/ banks.'
+tags:
+- credit
+- haryana

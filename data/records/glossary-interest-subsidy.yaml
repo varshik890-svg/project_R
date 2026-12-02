@@ -1,0 +1,18 @@
+level: haryana
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-interest-subsidy
+title: 'Glossary: Interest subsidy'
+kind: glossary
+term: Interest subsidy
+quote: Therefore, interest subsidy shall be provisioned @ 5% - 8% on term loan for
+  5-7 years.
+summary_plain: Therefore, interest subsidy shall be provisioned @ 5% - 8% on term
+  loan for 5-7 years.
+authority: glossary
+sources:
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt
+  sha256_text: fefdc0f0d09518d3923b1c7fe2ff0d697b287c7682e395a58131fbbe76731af1
+  fetched_on: '2026-12-02'
+  tier: official

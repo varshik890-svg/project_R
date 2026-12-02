@@ -1,0 +1,39 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: udyam-registration
+title: Udyam Registration (MSME registration)
+kind: procedure
+authority: Ministry of MSME
+summary_plain: Registration Process is totally free.
+quote: Registration Process is totally free.
+benefit:
+  type: registration
+  text: A permanent registration number will be given after registration.
+  quote: A permanent registration number will be given after registration.
+conditions:
+- field: udyam_registered
+  op: 'true'
+  quote: An enterprise for the purpose of this process will be known as Udyam and
+    its Registration Process will be known as 'Udyam Registration'
+  actionable: true
+steps:
+- text: MSME registration process is fully online, paperless and based on self-declaration.
+  quote: MSME registration process is fully online, paperless and based on self-declaration.
+- text: No documents or proof are required to be uploaded for registering an MSME.
+  quote: No documents or proof are required to be uploaded for registering an MSME.
+unmodelled_conditions:
+- text: Having PAN and GSTIN (As per applicablity of CGST Act 2017) is required for
+    Udyam Registration with effect from 01.04.2021.
+  quote: Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified
+    by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for
+    Udyam Registration with effect from 01.04.2021.
+apply_url: https://udyamregistration.gov.in/
+tags:
+- registration
+sources:
+- url: https://udyamregistration.gov.in/
+  file: udyamregistration-gov-in.txt
+  sha256_text: 20edac94f2d1fe7983d8866fbb202f052c00b491b22db111345dd3d182864a11
+  fetched_on: '2026-12-02'
+  tier: official

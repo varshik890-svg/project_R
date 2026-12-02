@@ -1,0 +1,28 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: gst-registration-threshold
+title: GST registration threshold
+kind: threshold
+authority: GST Council
+thresholds:
+- field: turnover_inr
+  op: gte
+  limit: 4000000
+  consequence_plain: Small businesses having all India aggregate turnover below Rupees
+    40 Lakh (in case of exclusive supply of goods) need not register.
+  quote: However, small businesses having all India aggregate turnover below Rupees40
+    Lakh (in case of exclusive supply of goods)
+unmodelled_conditions:
+- text: Rupees 20 lakhs (in case of supply of services or in case of mixed supplies)
+    need not register.
+  quote: and Rupees 20 lakhs (in case of supply of services or in case of mixed supplies)
+tags:
+- gst
+- tax
+sources:
+- url: https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf
+  file: www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-registration-unde.txt
+  sha256_text: 3084722a3f44db859f7283ca78fce5608a01c6baf7fed82f16b75be309ed81ce
+  fetched_on: '2026-12-02'
+  tier: official

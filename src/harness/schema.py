@@ -100,6 +100,7 @@ class Record(_M):
     max_turnover_inr: Optional[float] = None
     # glossary only
     term: Optional[str] = None
+    quote: Optional[str] = None  # the defining quote that summary_plain restates (glossary, size_tier)
 
 
 class Block(_M):

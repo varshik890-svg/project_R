@@ -1,0 +1,18 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-margin-money-subsidy
+title: 'Glossary: Margin money subsidy'
+kind: glossary
+term: Margin money subsidy
+quote: Up to 35% margin money subsidy on project cost; higher for special categories
+  and rural areas.
+summary_plain: Up to 35% margin money subsidy on project cost; higher for special
+  categories and rural areas.
+authority: glossary
+sources:
+- url: https://msme.goa.gov.in/home/Scheme-Details/Prime-Minister's-Employment-Generation-Programme-(PMEGP)
+  file: msme-goa-gov-in-home-scheme-details-prime-minister-s-employment-generation-progr.txt
+  sha256_text: bea7d529407b8ee5a57dad8aa056118e8074420b203bc30c2085deb192b7f70d
+  fetched_on: '2026-12-02'
+  tier: official

@@ -1,0 +1,19 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-composition-levy
+title: 'Glossary: Composition levy'
+kind: glossary
+term: Composition levy
+quote: It essentially provides for a turnover tax regime for such taxpayers, with
+  facility for filing of return on annual basis along with quarterly payment of tax.
+summary_plain: It essentially provides for a turnover tax regime for such taxpayers,
+  with facility for filing of return on annual basis along with quarterly payment
+  of tax.
+authority: glossary
+sources:
+- url: https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/composition-levy-scheme.pdf
+  file: www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-composition-levy.txt
+  sha256_text: 596aff9481934257bbeb289bd966d947823451acbc1a0c66890ac55ae8c52125
+  fetched_on: '2026-12-02'
+  tier: official

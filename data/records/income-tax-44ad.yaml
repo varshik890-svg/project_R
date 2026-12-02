@@ -1,0 +1,32 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: income-tax-44ad
+title: Presumptive taxation under section 44AD
+kind: threshold
+authority: Income Tax Department
+thresholds:
+- field: turnover_inr
+  op: lte
+  limit: 20000000
+  consequence_plain: The threshold limit of turnover under Section 44AD is Rs.3 crore
+    if cash receipts do not exceed 5% of the total gross receipts, and Rs.2 crores
+    otherwise.
+  quote: The threshold limit of turnover under Section 44AD is Rs.3 crore (if the
+    sum of amount or aggregate of the amounts received during the previous year, in
+    cash and in any other mode, does not exceed 5% of the total gross receipts of
+    such previous year) and Rs.2 crores otherwise.
+unmodelled_conditions:
+- text: A person adopting the presumptive taxation scheme can declare income at a
+    prescribed rate.
+  quote: A person adopting the presumptive taxation scheme can declare income at a
+    prescribed rate.
+tags:
+- income_tax
+- tax
+sources:
+- url: https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-4
+  file: www-incometax-gov-in-iec-foportal-help-all-topics-e-filing-services-itr-4.txt
+  sha256_text: 8265d8fbe6bad2da88f672998671e123ec9d48a9eff8d49bab12b5a0c6131c07
+  fetched_on: '2026-12-02'
+  tier: official

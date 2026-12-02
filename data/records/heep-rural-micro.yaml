@@ -1,0 +1,46 @@
+level: haryana
+checked_on: '2026-12-02'
+valid_to: unknown
+authority: Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt.
+  Gazette 29 Dec 2020)
+sources:
+- url: https://haryanaindustries.gov.in/themes/backend/uploads/2020%20HEEP.pdf
+  file: haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt
+  sha256_text: fefdc0f0d09518d3923b1c7fe2ff0d697b287c7682e395a58131fbbe76731af1
+  fetched_on: '2026-12-02'
+  tier: official
+id: heep-rural-micro
+title: 'HEEP 2020: Haryana Gramin Udyogik Vikas Yojna (rural micro enterprises)'
+kind: scheme
+summary_plain: A specific scheme i.e. Haryana Gramin Udyogik Vikas Yojna shall be
+  introduced for micro enterprises in rural areas.
+benefit:
+  type: subsidy
+  text: Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @ 7% for term loan
+    up to INR 8.00 lakh/year for 7 years.
+  max_inr: 2500000
+  quote: In order to boost rural industries, a specific scheme i.e. Haryana Gramin
+    Udyogik Vikas Yojna shall be introduced for micro enterprises in rural areas with
+    the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @
+    7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR
+    8000 per KVA up to 50% of cost of DG set.
+conditions:
+- field: enterprise_size
+  op: eq
+  value: micro
+  quote: In order to boost rural industries, a specific scheme i.e. Haryana Gramin
+    Udyogik Vikas Yojna shall be introduced for micro enterprises in rural areas with
+    the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @
+    7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR
+    8000 per KVA up to 50% of cost of DG set.
+unmodelled_conditions:
+- text: The scheme is for micro enterprises in rural areas.
+  quote: In order to boost rural industries, a specific scheme i.e. Haryana Gramin
+    Udyogik Vikas Yojna shall be introduced for micro enterprises in rural areas with
+    the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @
+    7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR
+    8000 per KVA up to 50% of cost of DG set.
+tags:
+- subsidy
+- haryana
+- rural

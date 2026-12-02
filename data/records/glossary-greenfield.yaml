@@ -1,0 +1,18 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: glossary-greenfield
+title: 'Glossary: Greenfield project'
+kind: glossary
+term: Greenfield project
+quote: For setting up greenfield projects in manufacturing, services or trading sector
+  and activities allied to agriculture;
+summary_plain: For setting up greenfield projects in manufacturing, services or trading
+  sector and activities allied to agriculture;
+authority: glossary
+sources:
+- url: https://financialservices.gov.in/node/3468
+  file: financialservices-gov-in-node-3468.txt
+  sha256_text: 21ba5f9f8ab56c6f4f4fcc6115696924e830faf8968cf88ddff7c8a3bbeec5da
+  fetched_on: '2026-12-02'
+  tier: official

@@ -1,0 +1,31 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: gst-composition-levy
+title: GST composition levy scheme
+kind: threshold
+authority: GST Council
+thresholds:
+- field: turnover_inr
+  op: lte
+  limit: 15000000
+  consequence_plain: A registered taxable person, whose Aggregate Annual Turnover
+    has not exceeded R 1.50 Cr in case of goods in the previous financial year, may
+    opt for this scheme.
+  quote: Under this scheme, a registered taxable person, whose Aggregate Annual Turnover
+    has not exceeded R 1.50 Cr in case of goods (R 75 Lakh in case of Uttarakhand
+    and 7 North Eastern States) in the previous financial year, may opt for this scheme.
+unmodelled_conditions:
+- text: An eligible manufacturer has to pay 1% (0.5% CGST + 0.5% SGST/ UTGST) of turnover
+    in a state or Union Territory.
+  quote: (a) An eligible manufacturer has to pay 1% (0.5% CGST + 0.5% SGST/ UTGST)
+    of turnover in a state or Union Territory, as the case may be.
+tags:
+- gst
+- tax
+sources:
+- url: https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/composition-levy-scheme.pdf
+  file: www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-composition-levy.txt
+  sha256_text: 596aff9481934257bbeb289bd966d947823451acbc1a0c66890ac55ae8c52125
+  fetched_on: '2026-12-02'
+  tier: official

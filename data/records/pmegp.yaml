@@ -1,0 +1,34 @@
+level: central
+checked_on: '2026-12-02'
+valid_to: unknown
+id: pmegp
+title: Prime Minister's Employment Generation Programme (PMEGP)
+kind: scheme
+authority: Ministry of MSME / KVIC
+summary_plain: Up to 35% margin money subsidy on project cost; higher for special
+  categories and rural areas.
+benefit:
+  type: subsidy
+  text: Up to 35% margin money subsidy on project cost; higher for special categories
+    and rural areas.
+  quote: Up to 35% margin money subsidy on project cost; higher for special categories
+    and rural areas.
+conditions:
+- field: is_new_unit
+  op: 'true'
+  quote: The scheme encourages unemployed youth and traditional artisans to set up
+    new micro-enterprises in both rural and urban areas by providing financial assistance
+    and margin money subsidies.
+unmodelled_conditions:
+- text: Any individual, above 18 years of age.
+  quote: Any individual, above 18 years of age.
+apply_url: https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp
+tags:
+- credit
+- subsidy
+sources:
+- url: https://msme.goa.gov.in/home/Scheme-Details/Prime-Minister's-Employment-Generation-Programme-(PMEGP)
+  file: msme-goa-gov-in-home-scheme-details-prime-minister-s-employment-generation-progr.txt
+  sha256_text: bea7d529407b8ee5a57dad8aa056118e8074420b203bc30c2085deb192b7f70d
+  fetched_on: '2026-12-02'
+  tier: official
