@@ -1,7 +1,7 @@
 # project R: a research agent for Haryana business schemes that proves every word
 
-
 **New here? Read [HOW_TO_USE.md](HOW_TO_USE.md)** (plain-words guide: using the live site, example questions, running it yourself).
+
 `roadtoycmu` · RTY Buildathon #2 · **Track 02: Research**
 
 **Live link: https://project-r-08bk.onrender.com** (free tier: first load after idle takes ~30–60 s) · **Demo video:** _pending_ · **One-command local run:** see [How to run](#how-to-run)
