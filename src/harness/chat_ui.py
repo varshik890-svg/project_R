@@ -191,6 +191,48 @@ def render_match(m: MatchResult, state: ChatState) -> str:
     return "\n\n".join(p for p in parts if p)
 
 
+# ---------- simple words (checked paraphrase) ----------
+SIMPLE_PROMPT = ("You explain government schemes to someone who knows nothing about them, as simply as you would to a 5-year-old. "
+                 "Using ONLY the official text below, write 2-4 very short sentences: what this scheme or rule is, who it is for, "
+                 "and what they get. Swap hard words for everyday ones (subsidy = money the government pays for you; eligible = allowed; project cost = what it costs to set up). Copy every number, rupee amount, percentage and scheme name exactly as the text writes it. "
+                 "Leave out anything the text does not say. Plain sentences, no lists, no markdown.")
+_NAME = re.compile(r"\b[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)*\b")  # acronyms and scheme codes: PM-FME, PMEGP, GST, MSME
+
+
+def simple_check(simple: str, official: str) -> str | None:
+    """None if every number and every acronym/scheme code in `simple` also appears in `official`; else the reason."""
+    from harness.normalise import numbers
+    have = set(numbers(official))
+    for n in numbers(simple):
+        if n not in have:
+            return f"number {n[0]} not in the official text"
+    up = official.upper()
+    for name in _NAME.findall(simple):
+        if len(name) > 1 and name not in up:
+            return f"name {name} not in the official text"
+    return None
+
+
+def simple_words(state: ChatState, quotes: list[str]) -> str:
+    """A very simple explanation built only from verified quotes; dropped (empty) unless simple_check passes."""
+    official = "\n".join(q for q in quotes if q)
+    if not official.strip():
+        return ""
+    try:
+        resp = llm.chat([{"role": "system", "content": SIMPLE_PROMPT},
+                         {"role": "user", "content": f"Official text:\n{official}"}], session=state.session.llm_session)
+    except Exception as e:
+        llm.log("simple_failed", error=type(e).__name__)
+        return ""
+    text = (resp.content or "").strip()
+    if len(text) < 20 or "{" in text or len(text) > 700:
+        return ""
+    if reason := simple_check(text, official):
+        llm.log("simple_dropped", reason=reason)
+        return ""
+    return text
+
+
 # ---------- agent answers ----------
 def render_ask(r: AskResult, state: ChatState) -> str:
     if r.refused:
@@ -210,6 +252,11 @@ def render_ask(r: AskResult, state: ChatState) -> str:
     out = []
     if r.pending_question:
         out.append(f"❓ {esc(r.pending_question)}")
+    simple = simple_words(state, [c.quote for c in r.claims]) if r.claims else ""
+    if simple:
+        out.append(f"**In simple words**\n\n{esc(simple)}\n\n<small>AI explanation, checked against the official text below: "
+                   f"every number and scheme name in it appears in the government's words.</small>")
+        out.append("**The government's exact words**")
     for c in r.claims:
         n = cite(c)
         out.append(f"{esc(c.text)} [{n}]\n> “{esc(c.quote)}” · {BADGE.get(c.badge, '')}")

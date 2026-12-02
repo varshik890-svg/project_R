@@ -84,3 +84,18 @@ def test_two_sessions_do_not_share_state(app_mod):
 def test_refusal_and_sources_rule():
     assert chat_ui.facts_cited_ok("x [1]\n\n**Sources**\n1. [1] t · d · <https://a.gov.in> · checked 2026-12-02")
     assert not chat_ui.facts_cited_ok("x [2]\n\n**Sources**\n1. [1] t")
+
+
+def test_simple_words_check_keeps_faithful_and_drops_invented():
+    official = "credit-linked capital subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0 lakh per unit under PM-FME"
+    assert chat_ui.simple_check("PM-FME helps small food makers. The government pays 35% of the cost, up to ₹10 lakh.", official) is None
+    assert chat_ui.simple_check("You get 2 lakh free.", official) is not None
+    assert chat_ui.simple_check("PMEGP pays 35%.", official) is not None
+
+
+def test_simple_words_dropped_when_llm_invents(app_mod):
+    st = app_mod.new_state()
+    llm.set_fake_script([LLMResponse(content="This scheme gives you 50 lakh for free, which is a lot of money.", provider="fake", tool_calls=[])])
+    assert chat_ui.simple_words(st, ["maximum ceiling of Rs.10.0 lakh per unit"]) == ""
+    llm.set_fake_script([LLMResponse(content="The government helps pay for your machine, up to 10 lakh rupees.", provider="fake", tool_calls=[])])
+    assert "10 lakh" in chat_ui.simple_words(st, ["maximum ceiling of Rs.10.0 lakh per unit"])
