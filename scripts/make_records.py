@@ -6,7 +6,7 @@ url_of = {pathlib.Path(v).name: k for k, v in idx.items()}
 def src(file):
     t = (S/file).read_text(encoding="utf-8")
     return [{"url": url_of[file], "file": file, "sha256_text": hashlib.sha256(t.encode()).hexdigest(), "fetched_on": "2026-12-02", "tier": "official"}]
-UD="udyamregistration-gov-in.txt"; SU="financialservices-gov-in-node-3468.txt"; PG="msme-goa-gov-in-home-scheme-details-prime-minister-s-employment-generation-progr.txt"
+UD="udyamregistration-gov-in.txt"; SU="financialservices-gov-in-node-3468.txt"; PG="pmegp-msme-gov-in.txt"; PT="pmegp-msme-gov-in-home-termsandconditions.txt"
 GR="www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-registration-unde.txt"; GC="www-gstcouncil-gov-in-sites-default-files-e-version-gst-flyers-composition-levy.txt"
 IT="www-incometax-gov-in-iec-foportal-help-all-topics-e-filing-services-itr-4.txt"; PF="pmfme-mofpi-gov-in-pmfme-newsletters-docs-schemeguidelines-pdf.txt"
 HE="haryanaindustries-gov-in-themes-backend-uploads-2020-20heep-pdf.txt"
@@ -35,12 +35,15 @@ recs.append(base(id="stand-up-india", title="Stand-Up India Scheme", kind="schem
         {"text": "The SUPI Scheme is upto 31.03.2025, in line with the 15th Finance Commission.",
          "quote": "Herein it maynot be out of place to mention that the SUPI Scheme is upto 31.03.2025, in line with the 15th Finance Commission."}],
     tags=["credit", "women", "sc_st"], sources=src(SU)))
-recs.append(base(id="pmegp", title="Prime Minister's Employment Generation Programme (PMEGP)", kind="scheme", authority="Ministry of MSME / KVIC",
-    summary_plain="Up to 35% margin money subsidy on project cost; higher for special categories and rural areas.",
-    benefit={"type": "subsidy", "text": "Up to 35% margin money subsidy on project cost; higher for special categories and rural areas.", "quote": "Up to 35% margin money subsidy on project cost; higher for special categories and rural areas."},
-    conditions=[{"field": "is_new_unit", "op": "true", "quote": "The scheme encourages unemployed youth and traditional artisans to set up new micro-enterprises in both rural and urban areas by providing financial assistance and margin money subsidies."}],
-    unmodelled_conditions=[{"text": "Any individual, above 18 years of age.", "quote": "Any individual, above 18 years of age."}],
-    apply_url="https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp", tags=["credit", "subsidy"], sources=src(PG)))
+NEWONLY = "Assistance under the Scheme is available only for new projects sanctioned specifically under the PMEGP."
+recs.append(base(id="pmegp", title="Prime Minister's Employment Generation Programme (PMEGP)", kind="scheme", authority="Ministry of MSME / KVIC (PMEGP portal)",
+    summary_plain="Prime Minister’s Employment Generation Programme (PMEGP) empowers aspiring entrepreneurs to establish micro enterprises in the non-farm sector.", quote="Prime Minister’s Employment Generation Programme (PMEGP) empowers aspiring entrepreneurs to establish micro enterprises in the non-farm sector.",
+    benefit={"type": "subsidy", "text": "Margin Money subsidy remains locked for 3 years and may be refunded under specified conditions.", "quote": "Margin Money subsidy remains locked for 3 years and may be refunded under specified conditions."},
+    conditions=[{"field": "is_new_unit", "op": "true", "quote": NEWONLY}],
+    unmodelled_conditions=[{"text": "Any individual, above 18 years of age.", "quote": "Any individual, above 18 years of age."},
+        {"text": "Only one person from one family is eligible for obtaining financial assistance for setting up of new enterprise under PMEGP.", "quote": "Only one person from one family is eligible for obtaining financial assistance for setting up of new enterprise under PMEGP."},
+        {"text": "All new units setup under PMEGP will be mandatorily registered under Udyam Portal before Physical Verification of the Unit.", "quote": "All new units setup under PMEGP will be mandatorily registered under Udyam Portal before Physical Verification of the Unit and the adjustment of the Margin Money in the PMEGP beneficiary loan account."}],
+    apply_url="https://pmegp.msme.gov.in/", tags=["credit", "subsidy"], sources=src(PG) + src(PT)))
 recs.append(base(id="pm-fme", title="PM Formalisation of Micro food processing Enterprises (PM-FME)", kind="scheme", authority="Ministry of Food Processing Industries",
     summary_plain="Individual micro food processing units would be provided credit-linked capital subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0 lakh per unit.",
     benefit={"type": "subsidy", "text": "Individual micro food processing units would be provided credit-linked capital subsidy @35% of the eligible project cost with a maximum ceiling of Rs.10.0 lakh per unit.", "max_inr": 1000000,
@@ -67,7 +70,8 @@ recs.append(base(id="income-tax-44ad", title="Presumptive taxation under section
                  "quote": "The threshold limit of turnover under Section 44AD is Rs.3 crore (if the sum of amount or aggregate of the amounts received during the previous year, in cash and in any other mode, does not exceed 5% of the total gross receipts of such previous year) and Rs.2 crores otherwise."}],
     unmodelled_conditions=[{"text": "A person adopting the presumptive taxation scheme can declare income at a prescribed rate.", "quote": "A person adopting the presumptive taxation scheme can declare income at a prescribed rate."}],
     tags=["income_tax", "tax"], sources=src(IT)))
-H = lambda **k: base(**{"level": "haryana", "authority": "Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt. Gazette 29 Dec 2020)", "sources": src(HE), **k})
+HEEP_VALID = "is pleased to notify the ‘Haryana Enterprises & Employment Policy-2020’ attached as Annexure-‘A’, which will be effective from 01st January, 2021 for a period of five years."
+H = lambda **k: base(**{"level": "haryana", "valid_from": "2021-01-01", "valid_to": "2025-12-31", "authority": "Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt. Gazette 29 Dec 2020)", "sources": src(HE), **k})
 RURAL = "In order to boost rural industries, a specific scheme i.e. Haryana Gramin Udyogik Vikas Yojna shall be introduced for micro enterprises in rural areas with the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @ 7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR 8000 per KVA up to 50% of cost of DG set."
 CFC = "14.7. Collateral Free Credit Facilitation : The State Government shall reimburse 100% guarantee fee, which will provide a window of opportunity to Micro and Small Enterprises for availing collateral free loan from lending institutions/ banks."
 WOM = "Further, women micro and start-up entrepreneurs shall be eligible for enhanced incentives such as capital subsidy and interest subsidy."
@@ -103,9 +107,12 @@ recs += [G("glossary-udyam", "Udyam", UD, "An enterprise for the purpose of this
          G("glossary-aggregate-turnover", "Aggregate turnover", GR, "The aggregate turnover includes supplies made by him on behalf of his principals, but excludes the value of job-worked goods if he is a job worker."),
          G("glossary-margin-money", "Margin money", SU, "In any case, the borrower has to bring in minimum of 10 % of the project cost as his/her own contribution;"),
          G("glossary-greenfield", "Greenfield project", SU, "For setting up greenfield projects in manufacturing, services or trading sector and activities allied to agriculture;"),
-         G("glossary-margin-money-subsidy", "Margin money subsidy", PG, "Up to 35% margin money subsidy on project cost; higher for special categories and rural areas."),
+         G("glossary-margin-money-subsidy", "Margin money subsidy", PT, "Margin Money subsidy remains locked for 3 years and may be refunded under specified conditions."),
          G("glossary-registration-free", "Udyam registration fee", UD, "Registration Process is totally free."),
          G("glossary-interest-subsidy", "Interest subsidy", HE, "Therefore, interest subsidy shall be provisioned @ 5% - 8% on term loan for 5-7 years.", "haryana")]
+for r in recs:
+    if r["id"].startswith("heep-"):
+        r.setdefault("unmodelled_conditions", []).append({"text": "The Haryana Enterprises & Employment Policy-2020 will be effective from 01st January, 2021 for a period of five years.", "quote": HEEP_VALID})
 for r in recs:
     (R/f"{r['id']}.yaml").write_text(yaml.safe_dump(r, sort_keys=False, allow_unicode=True), encoding="utf-8")
 print(len(recs))

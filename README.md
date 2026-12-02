@@ -7,7 +7,7 @@
 **What it does, in one line:** a small business owner in Haryana describes their business, and a tool-using AI agent researches official government sources to tell them which schemes they qualify for, which they are one step away from, and which tax thresholds apply. Every fact is shown as a word-for-word quote from an official source that code has checked. Anything it can't verify, it doesn't show.
 
 - **Team:** project R
-- **Members:** _owner's full name (pending)_
+- **Members:** Varshik
 
 ---
 

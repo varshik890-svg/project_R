@@ -1,6 +1,7 @@
 level: haryana
 checked_on: '2026-12-02'
-valid_to: unknown
+valid_to: '2025-12-31'
+valid_from: '2021-01-01'
 authority: Department of Industries & Commerce, Haryana (HEEP 2020, Haryana Govt.
   Gazette 29 Dec 2020)
 sources:
@@ -40,6 +41,11 @@ unmodelled_conditions:
     the incentives i.e. Capital Subsidy @15% up to INR 25 lakh, Interest Subsidy @
     7% for term loan up to INR 8.00 lakh/year for 7 years, DG set subsidy has @INR
     8000 per KVA up to 50% of cost of DG set.
+- text: The Haryana Enterprises & Employment Policy-2020 will be effective from 01st
+    January, 2021 for a period of five years.
+  quote: is pleased to notify the ‘Haryana Enterprises & Employment Policy-2020’ attached
+    as Annexure-‘A’, which will be effective from 01st January, 2021 for a period
+    of five years.
 tags:
 - subsidy
 - haryana

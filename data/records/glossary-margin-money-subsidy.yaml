@@ -5,14 +5,14 @@ id: glossary-margin-money-subsidy
 title: 'Glossary: Margin money subsidy'
 kind: glossary
 term: Margin money subsidy
-quote: Up to 35% margin money subsidy on project cost; higher for special categories
-  and rural areas.
-summary_plain: Up to 35% margin money subsidy on project cost; higher for special
-  categories and rural areas.
+quote: Margin Money subsidy remains locked for 3 years and may be refunded under specified
+  conditions.
+summary_plain: Margin Money subsidy remains locked for 3 years and may be refunded
+  under specified conditions.
 authority: glossary
 sources:
-- url: https://msme.goa.gov.in/home/Scheme-Details/Prime-Minister's-Employment-Generation-Programme-(PMEGP)
-  file: msme-goa-gov-in-home-scheme-details-prime-minister-s-employment-generation-progr.txt
-  sha256_text: bea7d529407b8ee5a57dad8aa056118e8074420b203bc30c2085deb192b7f70d
+- url: https://pmegp.msme.gov.in/Home/TermsAndConditions
+  file: pmegp-msme-gov-in-home-termsandconditions.txt
+  sha256_text: 3cf89e03ff0820014053a0124c22c553b34a3018a7b35d68a040da579739a290
   fetched_on: '2026-12-02'
   tier: official

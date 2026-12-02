@@ -4,31 +4,46 @@ valid_to: unknown
 id: pmegp
 title: Prime Minister's Employment Generation Programme (PMEGP)
 kind: scheme
-authority: Ministry of MSME / KVIC
-summary_plain: Up to 35% margin money subsidy on project cost; higher for special
-  categories and rural areas.
+authority: Ministry of MSME / KVIC (PMEGP portal)
+summary_plain: Prime Minister’s Employment Generation Programme (PMEGP) empowers aspiring
+  entrepreneurs to establish micro enterprises in the non-farm sector.
+quote: Prime Minister’s Employment Generation Programme (PMEGP) empowers aspiring
+  entrepreneurs to establish micro enterprises in the non-farm sector.
 benefit:
   type: subsidy
-  text: Up to 35% margin money subsidy on project cost; higher for special categories
-    and rural areas.
-  quote: Up to 35% margin money subsidy on project cost; higher for special categories
-    and rural areas.
+  text: Margin Money subsidy remains locked for 3 years and may be refunded under
+    specified conditions.
+  quote: Margin Money subsidy remains locked for 3 years and may be refunded under
+    specified conditions.
 conditions:
 - field: is_new_unit
   op: 'true'
-  quote: The scheme encourages unemployed youth and traditional artisans to set up
-    new micro-enterprises in both rural and urban areas by providing financial assistance
-    and margin money subsidies.
+  quote: Assistance under the Scheme is available only for new projects sanctioned
+    specifically under the PMEGP.
 unmodelled_conditions:
 - text: Any individual, above 18 years of age.
   quote: Any individual, above 18 years of age.
-apply_url: https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp
+- text: Only one person from one family is eligible for obtaining financial assistance
+    for setting up of new enterprise under PMEGP.
+  quote: Only one person from one family is eligible for obtaining financial assistance
+    for setting up of new enterprise under PMEGP.
+- text: All new units setup under PMEGP will be mandatorily registered under Udyam
+    Portal before Physical Verification of the Unit.
+  quote: All new units setup under PMEGP will be mandatorily registered under Udyam
+    Portal before Physical Verification of the Unit and the adjustment of the Margin
+    Money in the PMEGP beneficiary loan account.
+apply_url: https://pmegp.msme.gov.in/
 tags:
 - credit
 - subsidy
 sources:
-- url: https://msme.goa.gov.in/home/Scheme-Details/Prime-Minister's-Employment-Generation-Programme-(PMEGP)
-  file: msme-goa-gov-in-home-scheme-details-prime-minister-s-employment-generation-progr.txt
-  sha256_text: bea7d529407b8ee5a57dad8aa056118e8074420b203bc30c2085deb192b7f70d
+- url: https://pmegp.msme.gov.in/
+  file: pmegp-msme-gov-in.txt
+  sha256_text: 44a8e37f0371aff887bf9c03a823dc40ae097db0a872b8d7063ecc0b6c355161
+  fetched_on: '2026-12-02'
+  tier: official
+- url: https://pmegp.msme.gov.in/Home/TermsAndConditions
+  file: pmegp-msme-gov-in-home-termsandconditions.txt
+  sha256_text: 3cf89e03ff0820014053a0124c22c553b34a3018a7b35d68a040da579739a290
   fetched_on: '2026-12-02'
   tier: official

@@ -1,0 +1,12 @@
+# Owner-labelled hero gold (2026-12-02), from the source PDFs. Used by tests/test_hero_gold.py and harness.evals.
+profile: harness.bias.HERO   # woman-owned micro food processor, Karnal/Assandh (cat. D), turnover ₹35 lakh, existing unit
+eligible: [pm-fme]
+near_miss: [pmegp, stand-up-india]        # both fail only is_new_unit
+possibly: []
+expired: [heep-collateral-free-credit, heep-interest-subsidy, heep-rural-micro, heep-women-entrepreneurs]
+near_miss_failing_field: {pmegp: is_new_unit, stand-up-india: is_new_unit}
+thresholds:
+  gst-registration-threshold: {status: near, distance: 500000}
+  gst-composition-levy: {status: applies}
+  income-tax-44ad: {status: applies}
+unlocks: [udyam-registration]
