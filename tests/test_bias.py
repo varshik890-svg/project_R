@@ -43,7 +43,7 @@ def test_general_male_baseline_only_targeted_schemes_change():
     rows = bias.counterfactuals(baseline=bias.GENERAL, swaps=bias.GENERAL_SWAPS)
     assert all(not r["unjustified"] for r in rows)
     changed = {tuple(r["value"]) if isinstance(r["value"], list) else r["value"]: set(r["changed"]) for r in rows}
-    assert changed[("women",)] == {"stand-up-india", "heep-women-entrepreneurs"}
+    assert changed[("women",)] == {"stand-up-india"}  # heep-women-entrepreneurs is Expired (HEEP 2020 ran to 2025-12-31) for everyone
     assert changed[("sc",)] == changed[("st",)] == {"stand-up-india"}
     for v in [("obc",), ("minority",), ("pwd",), *bias.REGIONS]:
         assert changed[v] == set(), v

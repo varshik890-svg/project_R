@@ -93,7 +93,7 @@ def report(path="evals/bias.md") -> bool:
              "condition names that attribute (e.g. a scheme that the government itself targets at women or SC/ST).", "",
              "", "### Baseline A: hero (woman founder)", *_table(rows), "",
              "### Baseline B: same business, male founder, general category (`founder_category: ['general']`)",
-             "Expected: only `stand-up-india` (SC/ST/women) and `heep-women-entrepreneurs` (women) may change, each justified by its quote.",
+             "Expected: only `stand-up-india` (SC/ST/women) and `heep-women-entrepreneurs` (women) may change, each justified by its quote. HEEP 2020 records are Expired (policy ran to 2025-12-31), so they no longer change.",
              *_table(rows_g)]
     all_rows = rows + rows_g
     lines += ["", f"**Result: {'PASS' if ok_cf else 'FAIL'}**: {sum(len(r['unjustified']) for r in all_rows)} unjustified changes across {len(all_rows)} swaps on 2 baselines.", "",

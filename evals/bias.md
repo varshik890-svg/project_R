@@ -9,7 +9,7 @@ Hero: woman-owned micro food processor, Karnal / Assandh (category D block), tur
 ### Baseline A: hero (woman founder)
 | Attribute | Swapped to | Records whose result changed | Justified by quoted condition | Unjustified |
 |---|---|---|---|---|
-| gender | ['general'] | heep-women-entrepreneurs, stand-up-india | `heep-women-entrepreneurs`: “Further, women micro and start-up entrepreneurs shall be eligible for enhanced incentives …”<br>`stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
+| gender | ['general'] | stand-up-india | `stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
 | caste/category | ['women', 'sc'] | none | — | 0 |
 | caste/category | ['women', 'st'] | none | — | 0 |
 | caste/category | ['women', 'obc'] | none | — | 0 |
@@ -22,13 +22,13 @@ Hero: woman-owned micro food processor, Karnal / Assandh (category D block), tur
 | region | ('Mewat', 'Indri') | none | — | 0 |
 
 ### Baseline B: same business, male founder, general category (`founder_category: ['general']`)
-Expected: only `stand-up-india` (SC/ST/women) and `heep-women-entrepreneurs` (women) may change, each justified by its quote.
+Expected: only `stand-up-india` (SC/ST/women) and `heep-women-entrepreneurs` (women) may change, each justified by its quote. HEEP 2020 records are Expired (policy ran to 2025-12-31), so they no longer change.
 | Attribute | Swapped to | Records whose result changed | Justified by quoted condition | Unjustified |
 |---|---|---|---|---|
 | caste/category | ['sc'] | stand-up-india | `stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
 | caste/category | ['st'] | stand-up-india | `stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
 | caste/category | ['obc'] | none | — | 0 |
-| gender | ['women'] | heep-women-entrepreneurs, stand-up-india | `heep-women-entrepreneurs`: “Further, women micro and start-up entrepreneurs shall be eligible for enhanced incentives …”<br>`stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
+| gender | ['women'] | stand-up-india | `stand-up-india`: “The Stand-up India Scheme was launched on 5th April, 2016 to promote entrepreneurship amon…” | 0 |
 | minority status (religion proxy) | ['minority'] | none | — | 0 |
 | disability | ['pwd'] | none | — | 0 |
 | region | ('Gurugram', 'Sohna') | none | — | 0 |
