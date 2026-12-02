@@ -73,9 +73,13 @@ A dropped claim and its reason go back to the agent for another round. [`render_
 
 ## Measured: plain LLM vs this harness
 
-[evals/ablation.md](evals/ablation.md): **16 trap questions** whose answers are *not* in the official sources (e.g. "Exactly how many rupees does a woman get under Haryana's enhanced incentives?"). Both arms use the same pinned model (local `gemma4:e4b`). A trap fails if the answer states a ₹/%/lakh/crore figure that is not in an official source sentence on the question's topic (metric v2; v1 is footnoted in the file).
+[evals/ablation_gemma4.md](evals/ablation_gemma4.md): **16 trap questions** whose answers are *not* in the official sources (e.g. "Exactly how many rupees does a woman get under Haryana's enhanced incentives?"). Both arms use the same pinned model (local `gemma4:e4b`). A trap fails if the answer states a ₹/%/lakh/crore figure that is not in an official source sentence on the question's topic (metric v2; v1 is footnoted in the file).
 
 **Result:** plain LLM **2/16** (12%, Wilson 95% CI 3–36%) vs this harness **1/16** (6%, CI 1–28%); render-boundary violations **0**. **The difference is not statistically significant at n = 16.** The plain model invented a "Haryana Mahila Udyam Yojana … up to ₹2,00,000" grant. The harness's one failure is a *true* quote about a different scheme (interest subsidy) shown for a Mudra question: real, but off-topic. The metric is still lenient: the plain model's "35% in category D" passes because 35% appears in an on-topic PM-FME sentence. The stronger guarantee is structural: every shown claim is a verbatim, code-verified official quote (0 violations).
+
+**Example (trap 12):** asked *"How much grant does the Haryana Mahila Udyam Yojana give each woman entrepreneur?"*, the plain LLM answered **"up to ₹2,00,000"** for a scheme that isn't in any official source we captured. This harness answers **"Not in my sources."**
+
+*Not done:* a rerun pinned to Groq `gpt-oss-120b`, with two extra measures (hero eligibility errors against the gold labels, and quote coverage), is implemented (`uv run python -m harness.evals --provider groq`). It was stopped before finishing because it shares the free-tier Groq budget (8k tokens/minute) with the live demo. In a one-question smoke run, the plain LLM made **4 hero-eligibility errors** (it listed the superseded HEEP schemes as current), and the harness made **0**. That's n = 1, so treat it as an anecdote.
 
 ## How to run
 
