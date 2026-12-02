@@ -100,9 +100,7 @@ def render_answer(r) -> str:
     if r.related:
         out.append("**Related, but doesn't answer your question:**")
         for c in r.related:
-            out.append(f"> “{esc(c.quote)}”
-
-<small>{BADGE.get(c.badge, '')} · {esc(c.source_url)}</small>")
+            out.append(f"> “{esc(c.quote)}”\n\n<small>{BADGE.get(c.badge, '')} · {esc(c.source_url)}</small>")
     for u in r.profile_updates:
         out.append(f"🧾 Profile update **{u.field} = {esc(u.value)}** → *{u.action}* (from: “{esc(u.evidence_span)}”)")
     if r.eligibility:
