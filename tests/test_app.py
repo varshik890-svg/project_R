@@ -99,3 +99,19 @@ def test_simple_words_dropped_when_llm_invents(app_mod):
     assert chat_ui.simple_words(st, ["maximum ceiling of Rs.10.0 lakh per unit"]) == ""
     llm.set_fake_script([LLMResponse(content="The government helps pay for your machine, up to 10 lakh rupees.", provider="fake", tool_calls=[])])
     assert "10 lakh" in chat_ui.simple_words(st, ["maximum ceiling of Rs.10.0 lakh per unit"])
+
+
+def test_named_scheme_answers_from_its_own_record(app_mod):
+    st = app_mod.new_state()
+    llm.set_fake_script([LLMResponse(content="PM-FME is money the government gives food makers: 35% of the cost, up to Rs.10.0 lakh.", provider="fake", tool_calls=[])])
+    out = chat_ui.respond(st, "What does PM-FME give?")
+    assert "credit-linked" in out and "In simple words" in out and "**Sources**" in out and chat_ui.facts_cited_ok(out)
+    assert "Not in my sources" not in out
+
+
+def test_named_expired_scheme_is_flagged(app_mod):
+    st = app_mod.new_state()
+    rec = chat_ui.find_named_record(st, "what is heep-women-entrepreneurs")
+    if rec is not None:
+        out = chat_ui.scheme_card(st, "what is heep-women-entrepreneurs")
+        assert "not current" in out

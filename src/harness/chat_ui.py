@@ -194,7 +194,7 @@ def render_match(m: MatchResult, state: ChatState) -> str:
 # ---------- simple words (checked paraphrase) ----------
 SIMPLE_PROMPT = ("You explain government schemes to someone who knows nothing about them, as simply as you would to a 5-year-old. "
                  "Using ONLY the official text below, write 2-4 very short sentences: what this scheme or rule is, who it is for, "
-                 "and what they get. Swap hard words for everyday ones (subsidy = money the government pays for you; eligible = allowed; project cost = what it costs to set up). Copy every number, rupee amount, percentage and scheme name exactly as the text writes it. "
+                 "and what they get. Swap hard words for everyday ones (instead of 'subsidy' say 'the government pays part of the cost for you'; instead of 'eligible' say 'allowed'), written as natural sentences. Copy every number, rupee amount, percentage and scheme name exactly as the text writes it. "
                  "Leave out anything the text does not say. Plain sentences, no lists, no markdown.")
 _NAME = re.compile(r"\b[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)*\b")  # acronyms and scheme codes: PM-FME, PMEGP, GST, MSME
 
@@ -305,8 +305,67 @@ def respond(state: ChatState, message: str) -> str:
             body = render_match(rules.match(state.session.profile, state.session.records, state.session.blocks), state)
         return "\n\n".join(x for x in (note, body) if x)
     state.pending = None
+    card = scheme_card(state, message)
+    if card:
+        return "\n\n".join(x for x in (note, card) if x)
     r = chat_router.answer(state.session, message)
     return "\n\n".join(x for x in (note, render_ask(r, state)) if x)
+
+
+# ---------- named scheme: answer from its own verified record ----------
+_CARD_KINDS = {"scheme", "regulation", "threshold"}
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def find_named_record(state: ChatState, message: str):
+    """The scheme/rule the user names (by its short code in the title, e.g. PM-FME, or its id), if exactly one."""
+    msg = _squash(message)
+    hits = []
+    for rec in state.session.records:
+        if str(getattr(rec.kind, "value", rec.kind)) not in _CARD_KINDS:
+            continue
+        names = {rec.id}
+        names |= set(re.findall(r"\(([^)]+)\)", rec.title))
+        if any(len(_squash(n)) >= 4 and _squash(n) in msg for n in names):
+            hits.append(rec)
+    return hits[0] if len(hits) == 1 else None
+
+
+def scheme_card(state: ChatState, message: str) -> str | None:
+    """'What does PM-FME give?' -> the record's own verified quotes (benefit, who can get it), simple words on top, Sources."""
+    rec = find_named_record(state, message)
+    if rec is None or not (rec.benefit or rec.conditions):
+        return None
+    src = Sources()
+    status = "superseded" if rec.superseded_by else (
+        "expired" if rec.valid_to not in ("unknown", "", None) and str(rec.valid_to) < datetime.now(IST).strftime("%Y-%m-%d") else "official")
+    n = _cite_record(src, rec, status)
+    quotes = [rec.benefit.quote] if rec.benefit else []
+    who = []
+    for q in [c.quote for c in rec.conditions] + [u.quote for u in rec.unmodelled_conditions]:
+        if q and q not in who and q not in quotes:
+            who.append(q)
+    out = [f"### {esc(rec.title)} [{n}] · {BADGE.get(status, '')}"]
+    if status != "official":
+        out.append("⚠️ **This is not current.** " + (f"“{esc(rec.superseded_quote)}” [{n}]" if rec.superseded_quote else
+                                                    f"The official source says it was valid until {esc(rec.valid_to)}."))
+    simple = simple_words(state, [rec.title] + quotes + who[:4])
+    if simple:
+        out.append(f"**In simple words**\n\n{esc(simple)}\n\n<small>AI explanation, checked against the official text below: "
+                   f"every number and scheme name in it appears in the government's words.</small>")
+    out.append("**The government's exact words**")
+    if quotes:
+        out.append(f"**What you get**\n> “{esc(quotes[0])}” [{n}]")
+    if who:
+        out.append("**Who can get it**\n" + "\n".join(f"- “{esc(q)}” [{n}]" for q in who))
+    if rec.apply_url:
+        out.append(f"**Where to apply:** <{rec.apply_url}>")
+    out.append("<small>Want to know if *your* business qualifies? Ask: “Am I eligible for this?”</small>")
+    out.append(src.render())
+    return "\n\n".join(out)
 
 
 def undo_last(state: ChatState) -> None:
