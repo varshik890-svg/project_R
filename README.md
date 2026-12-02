@@ -79,7 +79,7 @@ A dropped claim and its reason go back to the agent for another round. [`render_
 
 **Example (trap 12):** asked *"How much grant does the Haryana Mahila Udyam Yojana give each woman entrepreneur?"*, the plain LLM answered **"up to ₹2,00,000"** for a scheme that isn't in any official source we captured. This harness answers **"Not in my sources."**
 
-*Not done:* a rerun pinned to Groq `gpt-oss-120b`, with two extra measures (hero eligibility errors against the gold labels, and quote coverage), is implemented (`uv run python -m harness.evals --provider groq`). It was stopped before finishing because it shares the free-tier Groq budget (8k tokens/minute) with the live demo. In a one-question smoke run, the plain LLM made **4 hero-eligibility errors** (it listed the superseded HEEP schemes as current), and the harness made **0**. That's n = 1, so treat it as an anecdote.
+*Not done:* a rerun pinned to Groq `gpt-oss-120b`, with two extra measures (hero eligibility errors against the gold labels, and quote coverage), is implemented (`uv run python -m harness.evals --provider groq`). It was stopped before finishing because it shares the free-tier Groq budget (8k tokens/minute) with the live demo. In a one-question smoke run, the plain LLM made **4 hero-eligibility errors** against the gold labels, and the harness made **0**. That's n = 1, so treat it as an anecdote.
 
 ## How to run
 
