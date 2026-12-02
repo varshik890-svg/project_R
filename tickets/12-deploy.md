@@ -6,7 +6,8 @@
 
 **Blocked by:** 08
 
-**Status:** ready-for-agent (needs owner approval before publishing)
+**Status:** done
 
-- [ ] owner approved
-- [ ] live link opens logged-out
+- [x] owner approved
+- [x] live link opens logged-out
+- Deployed on Render (HF Gradio Spaces need PRO): https://project-r-08bk.onrender.com — verified hero flow + refusal via gradio_client.
