@@ -201,4 +201,4 @@ with gr.Blocks(title="project R · Haryana scheme research agent") as demo:
     undo_btn.click(on_undo, [state], [state, profile_md, results_md])
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")))  # Render sets PORT; HOST=0.0.0.0 there only

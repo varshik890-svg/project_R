@@ -1,0 +1,20 @@
+# Render Blueprint (free web service). Secrets: only GROQ_API_KEY, entered by the owner in the Render dashboard.
+services:
+  - type: web
+    name: project-r
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HOST
+        value: 0.0.0.0
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_REASONING
+        value: low
+      - key: GROQ_API_KEY
+        sync: false
