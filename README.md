@@ -73,7 +73,9 @@ A dropped claim and its reason go back to the agent for another round. [`render_
 
 ## Measured: plain LLM vs this harness
 
-[evals/ablation.md](evals/ablation.md): **16 trap questions** whose answers are *not* in the official sources (e.g. "Exactly how many rupees does a woman get under Haryana's enhanced incentives?"). Both arms use the same pinned model. A trap fails if the answer states a ₹/%/lakh/crore figure found in no captured official source. Results are reported with n and a Wilson 95% CI.
+[evals/ablation.md](evals/ablation.md): **16 trap questions** whose answers are *not* in the official sources (e.g. "Exactly how many rupees does a woman get under Haryana's enhanced incentives?"). Both arms use the same pinned model (local `gemma4:e4b`). A trap fails if the answer states a ₹/%/lakh/crore figure that is not in an official source sentence on the question's topic (metric v2; v1 is footnoted in the file).
+
+**Result:** plain LLM **2/16** (12%, Wilson 95% CI 3–36%) vs this harness **1/16** (6%, CI 1–28%); render-boundary violations **0**. **The difference is not statistically significant at n = 16.** The plain model invented a "Haryana Mahila Udyam Yojana … up to ₹2,00,000" grant. The harness's one failure is a *true* quote about a different scheme (interest subsidy) shown for a Mudra question: real, but off-topic. The metric is still lenient: the plain model's "35% in category D" passes because 35% appears in an on-topic PM-FME sentence. The stronger guarantee is structural: every shown claim is a verbatim, code-verified official quote (0 violations).
 
 ## How to run
 
