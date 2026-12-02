@@ -6,6 +6,6 @@
 
 **Blocked by:** 06, 08
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] python -m harness.evals runs and writes evals/ablation.md
+- [x] python -m harness.evals runs and writes evals/ablation.md
