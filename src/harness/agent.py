@@ -1,0 +1,207 @@
+"""The harness: a tool-using research agent with a verify-and-retry loop (T6).
+
+plan -> tool calls -> draft {claims:[text, chunk_id, quote]} -> verify.claims (checks 1-5)
+-> dropped claims + reasons fed back -> agent may search/fetch again -> max 3 rounds
+-> render_check -> verified claims only, or "Not in my sources."
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+
+from harness import llm, render_check, rules, verify
+from harness.retrieve import Index, chunk_payload, chunk_text
+from harness.schema import NOT_IN_SOURCES, AskResult, Block, Chunk, Claim, MatchResult, Profile, ProfileUpdate, Record, TraceEvent
+
+MAX_ROUNDS = 3
+MAX_STEPS_PER_ROUND = 6
+MAX_LIVE_PAGES = 3
+LIVE_TIMEOUT = 10.0
+
+SYSTEM = """You are a research agent for Haryana (India) business schemes and regulations. You extract information ONLY from tool results, never from memory.
+- Start with search_corpus. Use fetch_official_page only with a full URL on an official government domain, when the corpus lacks the answer or the user asks what is latest.
+- Never decide eligibility yourself. For "am I eligible", "which schemes", "why not X" call check_eligibility or why_not; code shows their result to the user.
+- If the user states a fact about their business (turnover, employees, district, block, activity...), call update_profile with the user's exact words as evidence_span. Never infer gender, caste, religion or age from names.
+- If you need a fact only the user knows, call ask_user.
+- Refuse to help evade tax or law, or to treat people differently by gender, caste, religion, race, region, age or disability.
+- Finish with ONLY this JSON: {"claims":[{"text":"...","chunk_id":"...","quote":"..."}]}
+  quote = copied verbatim from that chunk's text. text = restates only what the quote says: same numbers, same words like not/only/unless/except, same categories, no widening. If nothing in the tool results answers the question, return {"claims":[]}."""
+
+
+def _fn(name, desc, props, required):
+    return {"type": "function", "function": {"name": name, "description": desc,
+            "parameters": {"type": "object", "properties": props, "required": required}}}
+
+
+_S = {"type": "string"}
+TOOLS = [
+    _fn("search_corpus", "BM25 search over reviewed official sources. Returns chunks with chunk_id and text.", {"query": _S}, ["query"]),
+    _fn("check_eligibility", "Run the deterministic rule engine on the current company profile. Returns buckets.", {}, []),
+    _fn("why_not", "Explain, condition by condition, why the profile is or is not eligible for one scheme (id or title).", {"scheme": _S}, ["scheme"]),
+    _fn("fetch_official_page", "Fetch one allowlisted official page (full https URL on .gov.in/.nic.in/etc). Live, unreviewed. Max 3 per question.", {"url_or_query": _S}, ["url_or_query"]),
+    _fn("update_profile", "Record a business fact the user just stated. evidence_span must be the user's exact words.",
+        {"field": _S, "value": {"type": ["string", "number", "boolean", "array"]}, "evidence_span": _S}, ["field", "value", "evidence_span"]),
+    _fn("ask_user", "Ask the user one short question for a fact only they know.", {"question": _S}, ["question"]),
+]
+TOOL_NAMES = {t["function"]["name"] for t in TOOLS}
+
+
+@dataclass
+class AgentSession:
+    """Per-user memory: living profile + tool-result scratchpad. Never shared across users."""
+    records: list[Record]
+    blocks: list[Block]
+    index: Index
+    profile: Profile = field(default_factory=Profile)
+    scratchpad: dict[str, Chunk] = field(default_factory=dict)
+    quarantined: dict[str, list[str]] = field(default_factory=dict)
+    llm_session: llm.Session = field(default_factory=llm.Session)
+
+    @property
+    def titles(self) -> dict[str, str]:
+        return {r.id: r.title for r in self.records}
+
+
+class _Run:
+    """State for one question."""
+
+    def __init__(self, s: AgentSession, question: str):
+        self.s, self.question = s, question
+        self.result = AskResult()
+        self.live_pages = 0
+        self.round = 0
+
+    def trace(self, kind, name=None, **detail):
+        self.result.trace.append(TraceEvent(round=self.round, kind=kind, name=name, detail=detail))
+
+    # ---- tools ----
+    def search_corpus(self, query: str) -> str:
+        hits = self.s.index.search(query, k=6)
+        for c, _ in hits:
+            self.s.scratchpad[c.chunk_id] = c
+        return chunk_payload([c for c, _ in hits]) if hits else json.dumps({"result": "no matching chunks"})
+
+    def check_eligibility(self) -> str:
+        m = rules.match(self.s.profile, self.s.records, self.s.blocks)
+        self.result.eligibility = m
+        return json.dumps({b: [r.title for r in getattr(m, b)] for b in ("eligible", "near_miss", "possibly")}
+                          | {"note": "Shown to the user by code with quotes. Do not restate eligibility as claims."})
+
+    def why_not(self, scheme: str) -> str:
+        key = scheme.strip().lower()
+        rec = next((r for r in self.s.records if r.id == key or key in r.title.lower()), None)
+        if rec is None:
+            return json.dumps({"error": f"no record matches {scheme!r}"})
+        rr = rules.why_not(rec.id, self.s.profile, self.s.records, self.s.blocks)
+        m = self.result.eligibility or MatchResult()
+        getattr(m, rr.bucket).append(rr)
+        self.result.eligibility = m
+        return json.dumps({"scheme": rr.title, "bucket": rr.bucket,
+                           "conditions": [{"field": c.field, "state": c.state} for c in rr.conditions]})
+
+    def fetch_official_page(self, url_or_query: str) -> str:
+        from harness.capture import capture, is_allowed  # lazy: keeps the agent importable without network deps
+        if self.live_pages >= MAX_LIVE_PAGES:
+            return json.dumps({"error": f"live page limit ({MAX_LIVE_PAGES}) reached"})
+        url = url_or_query.strip()
+        if not re.match(r"https?://", url):
+            return json.dumps({"error": "give a full URL on an allowlisted official domain; no search engine is available"})
+        if not is_allowed(url):
+            return json.dumps({"error": "refused: not on the official-domain allowlist"})
+        self.live_pages += 1
+        try:
+            cap = capture(url, save=False, timeout=LIVE_TIMEOUT)
+        except Exception as e:  # network, NotAllowed after redirect, no text layer
+            return json.dumps({"error": f"fetch failed: {type(e).__name__}"})
+        self.s.quarantined[cap.url] = cap.quarantined
+        chunks = chunk_text(cap.text, f"live{len(self.s.quarantined)}", cap.url, tier="live", fetched_at=cap.fetched_on)
+        hits = [c for c, _ in Index(chunks).search(self.question, k=4)] or chunks[:2]
+        for c in hits:
+            self.s.scratchpad[c.chunk_id] = c
+        self.result.live = True
+        return chunk_payload(hits)
+
+    def update_profile(self, field: str, value, evidence_span: str) -> str:
+        from harness import profile_store
+        upd = ProfileUpdate(field=field, value=value, evidence_span=evidence_span, source="chat")
+        self.s.profile, upd = profile_store.merge(self.s.profile, upd, message=self.question)
+        self.result.profile_updates.append(upd)
+        return json.dumps({"field": field, "action": upd.action})
+
+    def ask_user(self, question: str) -> str:
+        self.result.pending_question = question
+        return json.dumps({"status": "question shown to user"})
+
+    def call(self, tc: llm.ToolCall) -> str:
+        if tc.name not in TOOL_NAMES:  # allowlist: never dispatch an unknown name
+            self.trace("error", tc.name, error="tool not allowed")
+            return json.dumps({"error": f"tool {tc.name!r} is not allowed"})
+        try:
+            out = getattr(self, tc.name)(**tc.arguments)
+        except TypeError as e:
+            out = json.dumps({"error": f"bad arguments: {e}"})
+        self.trace("tool_call", tc.name, arguments=tc.arguments, result=out[:400])
+        return out
+
+
+def _parse_claims(content: str) -> list[Claim] | None:
+    m = re.search(r"\{.*\}", content or "", re.S)
+    if not m:
+        return None
+    try:
+        data = json.loads(m.group(0))
+        return [Claim(text=str(c.get("text", "")), chunk_id=str(c.get("chunk_id", "")), quote=str(c.get("quote", "")))
+                for c in data.get("claims", []) if isinstance(c, dict)]
+    except (json.JSONDecodeError, AttributeError):
+        return None
+
+
+def _profile_line(p: Profile) -> str:
+    known = {k: v for k, v in p.model_dump(exclude={"provenance"}).items() if v is not None}
+    return f"Current company profile (unknown fields omitted): {json.dumps(known)}"
+
+
+def ask(s: AgentSession, question: str) -> AskResult:
+    run = _Run(s, question)
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"{_profile_line(s.profile)}\n\nQuestion: {question}"}]
+    kept: dict[str, Claim] = {}
+    for run.round in range(1, MAX_ROUNDS + 1):
+        draft = None
+        for _ in range(MAX_STEPS_PER_ROUND):
+            resp = llm.chat(messages, tools=TOOLS, session=s.llm_session)
+            if not resp.tool_calls:
+                draft = _parse_claims(resp.content)
+                messages.append({"role": "assistant", "content": resp.content or ""})
+                break
+            messages.append({"role": "assistant", "content": resp.content or "",
+                             "tool_calls": [{"id": tc.id, "type": "function", "function": {"name": tc.name, "arguments": json.dumps(tc.arguments)}} for tc in resp.tool_calls]})
+            for tc in resp.tool_calls:
+                messages.append({"role": "tool", "tool_call_id": tc.id, "content": run.call(tc)})
+            if run.result.pending_question:
+                break
+        if run.result.pending_question:
+            break
+        if draft is None:
+            run.trace("draft", error="no parseable claims JSON")
+            if run.round < MAX_ROUNDS:
+                messages.append({"role": "user", "content": 'Reply with ONLY the JSON {"claims":[...]}.'})
+            continue
+        good, bad = verify.claims(draft, s.scratchpad, s.quarantined, s.titles)
+        for c in good:
+            kept.setdefault(c.quote + "|" + c.text, c)
+        run.trace("verify", kept=[c.text for c in good], dropped=[{"text": c.text, "reason": c.drop_reason} for c in bad])
+        if not bad:
+            break
+        if run.round < MAX_ROUNDS:
+            feedback = "\n".join(f"- {c.text!r} (chunk {c.chunk_id}): {c.drop_reason}" for c in bad)
+            messages.append({"role": "user", "content": "These claims were DROPPED by the verifier:\n" + feedback +
+                             "\nFix them by quoting the chunk verbatim and restating only what it says, search or fetch again, "
+                             "or leave them out. Return the full JSON again (verified claims too)."})
+    run.result.rounds = run.round
+    run.result.claims = render_check.assert_verified(list(kept.values()), s.scratchpad, s.quarantined, s.titles)
+    if not run.result.claims and not run.result.eligibility and not run.result.pending_question:
+        run.result.answer_text = NOT_IN_SOURCES
+    run.trace("final", kept=len(run.result.claims), rounds=run.result.rounds)
+    return run.result
